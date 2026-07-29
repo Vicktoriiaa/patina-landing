@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SUITE — макет (локальный)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Пара с suitebeauty.ru: Overpass Mono (основной) + Inter / Old Standard TT (блоки) + Montserrat (подключён на оригинале) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Overpass+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="https://static.tildacdn.com/tild3531-6332-4262-b931-383531313638/favicon.png" />
+</head>
+<body>
+  <div class="edit-banner" id="editBanner">
+    <span>
+      Карточка:
+      <button type="button" class="edit-chip is-active" data-variant="1">I ❤️ SUITE</button>
+      <button type="button" class="edit-chip" data-variant="2">Стрижка</button>
+      <button type="button" class="edit-chip" data-variant="3">Сет</button>
+      · Услуги:
+      <button type="button" class="edit-chip is-active" data-services-layout="a">A · категории</button>
+      <button type="button" class="edit-chip" data-services-layout="b">B · строка</button>
+      <button type="button" class="edit-chip" data-services-layout="c">C · три хита</button>
+      <button type="button" class="edit-chip" data-services-layout="d">D · меню</button>
+    </span>
+    <button type="button" class="edit-close" onclick="document.getElementById('editBanner').remove()">×</button>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-row">
+      <nav class="header-nav left">
+        <a href="#services">Услуги</a>
+        <a href="#shop">Магазин</a>
+        <a href="#portfolio">Портфолио</a>
+      </nav>
+      <a class="logo" href="#top" aria-label="SUITE">
+        <img src="https://static.tildacdn.com/tild3232-3462-4162-a439-313832393837/Group_738002392.svg" alt="SUITE" />
+      </a>
+      <nav class="header-nav right">
+        <a href="#contacts">Адреса</a>
+        <a href="#shop" class="cart">Корзина</a>
+      </nav>
+      <button type="button" class="btn btn-book header-book" data-open-booking data-service="Пилочный маникюр">Записаться</button>
+      <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <aside class="mobile-menu" id="mobileMenu">
+    <a href="#services">Услуги и цены</a>
+    <a href="#shop">Интернет-магазин</a>
+    <a href="#portfolio">Портфолио</a>
+    <button type="button" data-open-booking>Записаться</button>
+    <a href="#join">Стать частью команды</a>
+  </aside>
+
+  <!-- HERO — Glossier-карточка + сервисный вход -->
+  <section class="hero hero-v2" id="top">
+    <div class="hero-media">
+      <img src="assets/hero-woman.png" alt="Фрагмент портрета — салон SUITE" />
+    </div>
+
+    <aside class="hero-card hero-card--tee" id="heroCard" aria-label="Актуальная услуга">
+      <div class="tee-lockup" data-field="lockup" aria-label="I love SUITE">
+        <span class="tee-i">I</span>
+        <span class="tee-heart" aria-hidden="true">❤️</span>
+        <span class="tee-suite">SUITE</span>
+      </div>
+      <p class="hero-card-tag" data-field="tag" hidden>Частый запрос</p>
+      <h2 class="hero-card-service" data-field="title">Пилочный маникюр</h2>
+      <p class="hero-card-text" data-field="text">мягко · деликатно · бережно</p>
+      <div class="hero-card-actions">
+        <button type="button" class="btn btn-outline-ink" data-open-booking data-service="Пилочный маникюр" data-field="cta">
+          Записаться
+        </button>
+        <a class="text-link" href="#services">Все услуги</a>
+      </div>
+    </aside>
+
+    <div class="hero-foot">
+      <p class="hero-foot-line">Два салона в центре · Грибоедова и Римского-Корсакова</p>
+      <a class="text-link light" href="#cert">Подарочный сертификат</a>
+    </div>
+  </section>
+
+  <!-- Блок услуг — несколько раскладок (A–D), переключатель в синей полоске -->
+  <section class="services-entry" id="servicesEntry" data-layout="a" aria-label="Направления">
+    <div class="services-entry-inner">
+
+      <!-- A · как ELTRENDY: крупные категории с фото, без цен и инструкций -->
+      <div class="services-layout" data-layout-panel="a">
+        <div class="cat-grid">
+          <a class="cat-card" href="#services" data-open-booking data-service="Пилочный маникюр">
+            <img src="https://static.tildacdn.com/tild6338-6336-4563-b838-356266656438/Rectangle_509.jpg" alt="" />
+            <span>Ногти</span>
+          </a>
+          <a class="cat-card" href="#services" data-open-booking data-service="Женская стрижка">
+            <img src="https://static.tildacdn.com/tild3137-6436-4339-b664-653437663566/Rectangle_510.png" alt="" />
+            <span>Волосы</span>
+          </a>
+          <a class="cat-card" href="#services" data-open-booking data-service="Брови: коррекция + окрашивание">
+            <img src="https://static.tildacdn.com/tild3738-3731-4565-b761-663962616232/Rectangle_509.png" alt="" />
+            <span>Брови и ресницы</span>
+          </a>
+          <a class="cat-card" href="#services" data-open-booking data-service="Макияж / укладка">
+            <img src="https://static.tildacdn.com/tild6363-6533-4564-b030-343934353136/__2025-12-01__190609.png" alt="" />
+            <span>Макияж и укладка</span>
+          </a>
+          <a class="cat-card" href="#services" data-open-booking data-service="Массаж лица 60 мин">
+            <img src="https://static.tildacdn.com/tild6434-3837-4235-b938-393633626437/2500x1875_0xKyno2QUy.jpg" alt="" />
+            <span>Лицо и тело</span>
+          </a>
+          <a class="cat-card cat-card--plain" href="#services">
+            <span>Все услуги</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- B · одна спокойная строка направлений -->
+      <div class="services-layout" data-layout-panel="b" hidden>
+        <nav class="services-row">
+          <button type="button" data-open-booking data-service="Пилочный маникюр">Ногти</button>
+          <button type="button" data-open-booking data-service="Женская стрижка">Волосы</button>
+          <button type="button" data-open-booking data-service="Брови: коррекция + окрашивание">Брови</button>
+          <button type="button" data-open-booking data-service="Макияж / укладка">Макияж</button>
+          <button type="button" data-open-booking data-service="Массаж лица 60 мин">Уход</button>
+          <a href="#services">Прайс →</a>
+        </nav>
+      </div>
+
+      <!-- C · только три актуальных, без сетки цен -->
+      <div class="services-layout" data-layout-panel="c" hidden>
+        <div class="hits-row">
+          <article class="hit">
+            <h3>Пилочный маникюр</h3>
+            <p>мягко · деликатно · бережно</p>
+            <button type="button" class="btn btn-outline-ink" data-open-booking data-service="Пилочный маникюр">Записаться</button>
+          </article>
+          <article class="hit">
+            <h3>Стрижка</h3>
+            <p>форма под ваш ритм</p>
+            <button type="button" class="btn btn-outline-ink" data-open-booking data-service="Женская стрижка">Записаться</button>
+          </article>
+          <article class="hit">
+            <h3>Брови</h3>
+            <p>коррекция и окрашивание</p>
+            <button type="button" class="btn btn-outline-ink" data-open-booking data-service="Брови: коррекция + окрашивание">Записаться</button>
+          </article>
+        </div>
+      </div>
+
+      <!-- D · текстовое меню как у прайса, но короче -->
+      <div class="services-layout" data-layout-panel="d" hidden>
+        <ul class="services-menu-list">
+          <li><a href="#services">Маникюр / педикюр</a></li>
+          <li><a href="#services">Стрижка / окрашивание</a></li>
+          <li><a href="#services">Макияж / укладка</a></li>
+          <li><a href="#services">Брови и ресницы</a></li>
+          <li><a href="#services">Уход для лица и тела</a></li>
+        </ul>
+        <div class="services-menu-cta">
+          <button type="button" class="btn btn-dark" data-open-booking>Записаться</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROMO -->
+  <div class="promo-bar">
+    −10% на заказ по промокоду <strong>CARE</strong> в интернет-магазине
+  </div>
+
+  <!-- Booking drawer: сначала услуга, потом филиал -->
+  <div class="booking-backdrop" id="bookingBackdrop" hidden></div>
+  <div class="booking-sheet" id="bookingSheet" role="dialog" aria-modal="true" aria-labelledby="bookingTitle" hidden>
+    <div class="booking-sheet-head">
+      <div>
+        <p class="label">Онлайн-запись</p>
+        <h2 id="bookingTitle">Выберите услугу</h2>
+      </div>
+      <button type="button" class="booking-close" id="bookingClose" aria-label="Закрыть">×</button>
+    </div>
+
+    <div class="booking-steps">
+      <span class="booking-step is-active" data-step-indicator="1">1 · Услуга</span>
+      <span class="booking-step" data-step-indicator="2">2 · Салон</span>
+      <span class="booking-step" data-step-indicator="3">3 · Готово</span>
+    </div>
+
+    <div class="booking-panel is-active" data-panel="1">
+      <ul class="booking-list" id="bookingServices">
+        <li><button type="button" data-pick-service="Пилочный маникюр">Пилочный маникюр <em>от 2800</em></button></li>
+        <li><button type="button" data-pick-service="Маникюр с гель-лаком">Маникюр с гель-лаком <em>от 3500</em></button></li>
+        <li><button type="button" data-pick-service="Педикюр с гель-лаком">Педикюр с гель-лаком <em>от 4300</em></button></li>
+        <li><button type="button" data-pick-service="Женская стрижка">Женская стрижка <em>от 4000</em></button></li>
+        <li><button type="button" data-pick-service="Окрашивание / тонирование">Окрашивание / тонирование <em>от 7000</em></button></li>
+        <li><button type="button" data-pick-service="Брови: коррекция + окрашивание">Брови: коррекция + окрашивание <em>от 2400</em></button></li>
+        <li><button type="button" data-pick-service="Макияж / укладка">Макияж / укладка <em>от 4000</em></button></li>
+        <li><button type="button" data-pick-service="Массаж лица или тела">Массаж лица или тела <em>от 4200</em></button></li>
+        <li><button type="button" data-pick-service="Другое / консультация">Другое — подскажем на месте</button></li>
+      </ul>
+    </div>
+
+    <div class="booking-panel" data-panel="2">
+      <p class="booking-chosen">Услуга: <strong id="chosenService">—</strong></p>
+      <ul class="booking-list salons">
+        <li>
+          <button type="button" data-pick-salon="Грибоедова">
+            <strong>SUITE · Грибоедова</strong>
+            <span>наб. канала Грибоедова, 18–20 · +7 969 711 98 98</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" data-pick-salon="Римского-Корсакова">
+            <strong>SUITE · Римского-Корсакова</strong>
+            <span>пр-кт Римского-Корсакова, 22 · +7 966 922 48 86</span>
+          </button>
+        </li>
+      </ul>
+      <button type="button" class="text-link booking-back" data-booking-back>← К услугам</button>
+    </div>
+
+    <div class="booking-panel" data-panel="3">
+      <div class="booking-done">
+        <p class="booking-done-kicker">Макет записи</p>
+        <h3 id="bookingSummary">—</h3>
+        <p>В боевой версии здесь откроется календарь мастера (YClients / иное). Сейчас — логика: сначала услуга, потом салон — без пустой развилки на два адреса.</p>
+        <button type="button" class="btn btn-dark" id="bookingFinish">Понятно</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOP -->
+  <section class="section shop" id="shop">
+    <div class="section-head">
+      <p class="label">Интернет-магазин</p>
+      <h2>Приятные мелочи,<br />которые радуют каждый день</h2>
+    </div>
+    <div class="product-grid">
+      <article class="product">
+        <div class="product-img"><img src="https://static.tildacdn.com/tild3833-3035-4234-b430-323937326636/noroot.png" alt="" /></div>
+        <h3>Аксессуары для волос</h3>
+        <p>35 товаров</p>
+      </article>
+      <article class="product">
+        <div class="product-img"><img src="https://static.tildacdn.com/tild3232-3364-4835-b263-393338643138/noroot.png" alt="" /></div>
+        <h3>Украшения</h3>
+        <p>19 товаров</p>
+      </article>
+      <article class="product">
+        <div class="product-img"><img src="https://static.tildacdn.com/tild3635-3662-4132-a334-333235626662/noroot.png" alt="" /></div>
+        <h3>Косметика</h3>
+        <p>2 товара</p>
+      </article>
+      <article class="product">
+        <div class="product-img"><img src="https://static.tildacdn.com/tild6166-3762-4037-b263-323631646561/IMG_5262.JPG" alt="" /></div>
+        <h3>Велнесс</h3>
+        <p>2 товара</p>
+      </article>
+    </div>
+    <div class="section-cta">
+      <a class="btn btn-dark" href="#">В интернет-магазин</a>
+    </div>
+  </section>
+
+  <!-- SERVICES MENU (anchor from original URL) -->
+  <section class="section services-menu" id="rec1534349531">
+    <div class="services-menu-bg">
+      <img src="https://static.tildacdn.com/tild6135-3334-4736-a238-386664643237/photo.png" alt="" />
+    </div>
+    <ul class="service-links">
+      <li><a href="#services">Маникюр / педикюр</a></li>
+      <li><a href="#services">Стрижка / окрашивание / уход для волос</a></li>
+      <li><a href="#services">Макияж / укладка</a></li>
+      <li><a href="#services">Брови и ресницы</a></li>
+      <li><a href="#services">Уход для лица и тела</a></li>
+      <li><a href="#services">Индивидуальные уроки</a></li>
+      <li><a href="#services">Выездной сервис / свадьба</a></li>
+    </ul>
+    <a class="btn btn-outline-light services-all" href="#services">Смотреть все услуги</a>
+  </section>
+
+  <!-- PRICE -->
+  <section class="section price" id="services">
+    <div class="section-head light">
+      <p class="label">Услуги и прайс</p>
+      <h2>Всё в одном месте — от маникюра,<br />стрижки до ухода за телом</h2>
+    </div>
+
+    <div class="price-grid">
+      <details class="price-block" open>
+        <summary>Маникюр и педикюр</summary>
+        <ul>
+          <li><span>Маникюр с покрытием гель-лаком</span><span>3500 / 3900</span></li>
+          <li><span>Маникюр без покрытия</span><span>2100 / 2500</span></li>
+          <li><span>Маникюр с покрытием лаком</span><span>2800 / 3200</span></li>
+          <li><span>Педикюр с обработкой стопы</span><span>3500 / 3900</span></li>
+          <li><span>Педикюр с покрытием гель-лаком</span><span>4300 / 4700</span></li>
+        </ul>
+      </details>
+
+      <details class="price-block">
+        <summary>Стрижка / окрашивание / уход для волос</summary>
+        <ul>
+          <li><span>Женская стрижка, короткие</span><span>4000 / 5000 / 6000</span></li>
+          <li><span>Женская стрижка, средние</span><span>4500 / 5500 / 6500</span></li>
+          <li><span>Женская стрижка, длинные</span><span>4500 / 6000 / 7000</span></li>
+          <li><span>Однотонное окрашивание</span><span>от 8000</span></li>
+          <li><span>Сложное окрашивание</span><span>от 16000</span></li>
+        </ul>
+      </details>
+
+      <details class="price-block">
+        <summary>Макияж и укладка</summary>
+        <ul>
+          <li><span>Укладка на брашинг</span><span>4000 / 4500</span></li>
+          <li><span>Локоны</span><span>4700 / 5500</span></li>
+          <li><span>Макияж дневной или вечерний</span><span>5000 / 5500</span></li>
+          <li><span>Сет от SUITE</span><span>8500 / 9000</span></li>
+        </ul>
+      </details>
+
+      <details class="price-block">
+        <summary>Брови и ресницы</summary>
+        <ul>
+          <li><span>Коррекция + окрашивание</span><span>2400 / 2800</span></li>
+          <li><span>Долговременная укладка</span><span>3500 / 3800</span></li>
+          <li><span>Ламинирование ресниц</span><span>3500 / 3800</span></li>
+          <li><span>Сет: брови + ресницы</span><span>6500 / 7000</span></li>
+        </ul>
+      </details>
+
+      <details class="price-block">
+        <summary>Уход для лица и тела</summary>
+        <ul>
+          <li><span>Массаж тела 60 мин</span><span>4200 / 4600</span></li>
+          <li><span>Массаж лица 60 мин</span><span>4200 / 4600</span></li>
+          <li><span>Уход ECLADO + массаж</span><span>5500</span></li>
+        </ul>
+      </details>
+
+      <details class="price-block">
+        <summary>Индивидуальные уроки / свадьба</summary>
+        <ul>
+          <li><span>Макияж для себя</span><span>8500 / 9500</span></li>
+          <li><span>Свадебный сет</span><span>13000 / 15000</span></li>
+          <li><span>Свадебный выездной сет</span><span>16000 / 18000</span></li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="section-cta" id="booking">
+      <button type="button" class="btn btn-light" data-open-booking>Записаться</button>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section team" id="team">
+    <div class="section-head">
+      <p class="label">Команда</p>
+      <h2>У каждого свой почерк, но общее одно —<br />профессионализм, любовь к делу и пространству</h2>
+    </div>
+    <div class="team-grid">
+      <figure>
+        <img src="https://static.tildacdn.com/tild3232-6261-4130-b335-306138366265/IMG_3274.JPG" alt="" />
+      </figure>
+      <figure>
+        <img src="https://static.tildacdn.com/tild6462-3666-4739-a638-383836326331/IMG_2551.JPG" alt="" />
+      </figure>
+      <figure>
+        <img src="https://static.tildacdn.com/tild3966-3230-4138-a466-343036633631/IMG_3357.JPG" alt="" />
+      </figure>
+      <figure>
+        <img src="https://static.tildacdn.com/tild3533-6634-4265-b832-626265373131/IMG_2549.JPG" alt="" />
+      </figure>
+      <figure>
+        <img src="https://static.tildacdn.com/tild6232-3135-4766-b430-343234626361/IMG_2552.JPG" alt="" />
+      </figure>
+      <figure>
+        <img src="https://static.tildacdn.com/tild3565-3437-4664-b739-626565623935/IMG_8417.webp" alt="" />
+      </figure>
+    </div>
+    <div class="section-cta">
+      <a class="btn btn-dark" href="#join">Стать частью команды</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about" id="about">
+    <div class="about-media">
+      <img src="https://static.tildacdn.com/tild6434-3837-4235-b938-393633626437/2500x1875_0xKyno2QUy.jpg" alt="Пространство SUITE" />
+    </div>
+    <div class="about-copy">
+      <p class="lead">
+        Нам всегда было важно быть частью городской среды — местом, которое сделано
+        с вниманием к деталям, куда приходят за заботой и вдохновением.
+      </p>
+      <p>
+        Салон SUITE на канале Грибоедова открылся в здании дизайн-отеля Wynwood летом 2018.
+        Архитектуру пространства и цветовую палитру создала Дарья Зиноватная, лауреат премии Red Dot.
+      </p>
+      <p>
+        Салон на Римского-Корсакова расположен в HIDEOUT Residence, рядом с кафе Aster.
+        Архитектор — Катя Ростова, креативный директор Delo Design.
+      </p>
+      <p>
+        А ещё у нас есть свой Telegram-канал «Номер люкс» про интересное в Петербурге и мире,
+        коллекция молодого искусства — и гид по домам-музеям, который мы когда-нибудь обязательно издадим.
+      </p>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="section portfolio" id="portfolio">
+    <div class="section-head">
+      <p class="label">Портфолио</p>
+      <h2>Примеры работ мастеров</h2>
+    </div>
+    <div class="portfolio-grid">
+      <figure>
+        <img src="https://static.tildacdn.com/tild6338-6336-4563-b838-356266656438/Rectangle_509.jpg" alt="" />
+        <figcaption>Ведущий мастер Денис · Римского-Корсакова</figcaption>
+      </figure>
+      <figure>
+        <img src="https://static.tildacdn.com/tild3137-6436-4339-b664-653437663566/Rectangle_510.png" alt="" />
+        <figcaption>Мастер Екатерина · Грибоедова</figcaption>
+      </figure>
+      <figure>
+        <img src="https://static.tildacdn.com/tild6363-6533-4564-b030-343934353136/__2025-12-01__190609.png" alt="" />
+        <figcaption>Старший мастер Нура · Римского-Корсакова</figcaption>
+      </figure>
+      <figure>
+        <img src="https://static.tildacdn.com/tild3738-3731-4565-b761-663962616232/Rectangle_509.png" alt="" />
+        <figcaption>Старший визажист Виктория · Римского-Корсакова</figcaption>
+      </figure>
+      <figure>
+        <img src="https://static.tildacdn.com/tild6465-3765-4638-b633-636430383061/Rectangle_515.png" alt="" />
+        <figcaption>Мастер Мария · Грибоедова</figcaption>
+      </figure>
+      <figure>
+        <img src="https://static.tildacdn.com/tild6532-3963-4165-b731-346263343830/__2025-12-01__190413.png" alt="" />
+        <figcaption>Старший мастер Юлия · Римского-Корсакова</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section reviews">
+    <div class="reviews-track" id="reviewsTrack">
+      <blockquote>
+        <p>Люблю всей душой</p>
+        <cite>— Irina Popova</cite>
+      </blockquote>
+      <blockquote>
+        <p>Прекрасные! Любимые! Спасибо большое :)</p>
+        <cite>— Мария Налетова</cite>
+      </blockquote>
+      <blockquote>
+        <p>Прекрасная стрижка, самая лучшая, которая у меня была. Мастер всё классно объяснил, а главное сделал!</p>
+        <cite>— Вера Т</cite>
+      </blockquote>
+      <blockquote>
+        <p>Замечательный салон в центре города! Мастерицы делают маникюр, педикюр, прически, работают быстро и аккуратно.</p>
+        <cite>— Анастасия Войцешко</cite>
+      </blockquote>
+      <blockquote>
+        <p>Очень люблю этот салон. Нравится и атмосфера, и сервис, и приятный выбор косметики и аксессуаров.</p>
+        <cite>— Iana Li</cite>
+      </blockquote>
+    </div>
+    <div class="section-cta">
+      <a class="btn btn-outline-light" href="#">Оставить отзыв</a>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section class="section join" id="join">
+    <div class="join-inner">
+      <div class="join-copy">
+        <h2>Стать частью команды</h2>
+        <p>Если близка атмосфера и эстетика SUITE — расскажите о себе. Мы открыты новым людям, внимательным к своему делу.</p>
+      </div>
+      <form class="join-form" onsubmit="event.preventDefault(); alert('Это макет — форма только для визуала');">
+        <label>Имя<input type="text" placeholder="Имя" /></label>
+        <label>Телефон<input type="tel" placeholder="+7" /></label>
+        <label>Ссылки на соцсети<input type="text" placeholder="Instagram / Telegram" /></label>
+        <label>Должность<input type="text" placeholder="Маникюр / колорист / …" /></label>
+        <label>Пара слов о себе<textarea rows="3" placeholder="Коротко о себе"></textarea></label>
+        <label class="check"><input type="checkbox" checked /> Согласие на обработку персональных данных</label>
+        <button class="btn btn-dark" type="submit">Отправить</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="contacts">
+    <div class="footer-grid">
+      <nav>
+        <a href="#shop">Интернет-магазин</a>
+        <a href="#services">Услуги и цены</a>
+        <a href="#portfolio">Портфолио</a>
+        <a href="#">Правовая информация</a>
+      </nav>
+      <div class="footer-addr">
+        <p><a href="tel:+79669224886">+7 966 922 48 86</a><br />пр-кт. Римского—Корсакова, 22</p>
+        <p><a href="tel:+79697119898">+7 969 711 98 98</a><br />наб. канала Грибоедова, 18—20,<br />вход со двора</p>
+      </div>
+      <a class="footer-logo" href="#top">
+        <img src="https://static.tildacdn.com/tild3966-3532-4831-a439-643535383932/Group_7380025303.svg" alt="SUITE" />
+      </a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

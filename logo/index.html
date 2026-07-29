@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PATINA — варианты логотипа</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,sans-serif;background:#f4f0ea;color:#1a1410;padding:40px 24px}
+  h1{font-size:1.25rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}
+  p{color:#6e645a;margin-bottom:32px;max-width:560px;line-height:1.6}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+  .card{border:1px solid rgba(26,20,16,.12);border-radius:4px;overflow:hidden}
+  .card h2{font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:14px 16px;border-bottom:1px solid rgba(26,20,16,.08);font-weight:500}
+  .preview{padding:32px 24px;display:flex;align-items:center;justify-content:center;min-height:180px}
+  .preview.dark{background:#0e0c0a}
+  .preview.light{background:#f4f0ea}
+  .preview img,.preview object{max-width:100%;max-height:140px}
+  .files{padding:12px 16px 16px;font-size:12px;color:#6e645a;line-height:1.7}
+  .files code{background:rgba(26,20,16,.06);padding:2px 6px;border-radius:2px;font-size:11px}
+</style>
+</head>
+<body>
+  <h1>PATINA — клеймо 1980</h1>
+  <p>5 вариантов логотипа. SVG — для сайта и печати, PNG — превью. Выберите номер варианта для финальной доработки.</p>
+  <div class="grid">
+    <div class="card">
+      <h2>1 · Овал (монохром)</h2>
+      <div class="preview light"><object data="patina-seal-oval.svg" type="image/svg+xml" width="220" height="120"></object></div>
+      <div class="preview dark"><object data="patina-seal-oval-light.svg" type="image/svg+xml" width="220" height="120"></object></div>
+      <div class="files"><code>patina-seal-oval.svg</code><br><code>logo-preview-oval.png</code></div>
+    </div>
+    <div class="card">
+      <h2>2 · Овал (золото)</h2>
+      <div class="preview dark"><object data="patina-seal-oval-gold.svg" type="image/svg+xml" width="220" height="120"></object></div>
+      <div class="files"><code>patina-seal-oval-gold.svg</code><br><code>logo-preview-oval-gold.png</code></div>
+    </div>
+    <div class="card">
+      <h2>3 · Круг</h2>
+      <div class="preview light"><object data="patina-seal-circle.svg" type="image/svg+xml" width="140" height="140"></object></div>
+      <div class="files"><code>patina-seal-circle.svg</code><br><code>logo-preview-circle.png</code></div>
+    </div>
+    <div class="card">
+      <h2>4 · Фигурный контур</h2>
+      <div class="preview light"><object data="patina-seal-cartouche.svg" type="image/svg+xml" width="240" height="130"></object></div>
+      <div class="files"><code>patina-seal-cartouche.svg</code><br><code>logo-preview-cartouche.png</code></div>
+    </div>
+    <div class="card">
+      <h2>5 · Год снизу (выбранный)</h2>
+      <div class="preview light"><img src="patina-seal-year-below.png" alt="PATINA seal dark" style="max-height:180px"></div>
+      <div class="preview dark"><img src="patina-seal-year-below-light.png" alt="PATINA seal light" style="max-height:180px"></div>
+      <div class="files">Эталон с сайта:<br><code>patina-seal-year-below-light.png</code> — тёмный фон<br><code>patina-seal-year-below.png</code> — светлый фон</div>
+    </div>
+  </div>
+</body>
+</html>

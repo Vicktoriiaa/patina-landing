@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+.vscode/
+*.log
+npm-debug.log*
+
+# Local tooling / source work (not needed for the live site)
+make-*.mjs
+dior-layers/
+dior-bag-*-source.png
+dior-bag-transparent-preview-cream.jpg
+moodboard_KP_kwork*.html
+patina_moodboard.html

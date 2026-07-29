@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 230" fill="none" aria-label="PATINA 1980">
+  <title>PATINA leather workshop seal 1980</title>
+  <defs>
+    <path id="arcTop" d="M 40 90 A 60 70 0 0 1 160 90"/>
+    <path id="arcBot" d="M 160 120 A 60 70 0 0 1 40 120"/>
+  </defs>
+  <!-- double oval border -->
+  <ellipse cx="100" cy="105" rx="74" ry="86" stroke="#ede4d4" stroke-width="1.65"/>
+  <ellipse cx="100" cy="105" rx="68" ry="79.5" stroke="#c99c6a" stroke-width="0.65" opacity="0.62"/>
+  <!-- curved labels -->
+  <text font-family="Georgia, 'Times New Roman', serif" font-size="6.8" font-weight="500" letter-spacing="0.3em" fill="#ede4d4">
+    <textPath xlink:href="#arcTop" href="#arcTop" startOffset="50%" text-anchor="middle">LEATHER WORKSHOP</textPath>
+  </text>
+  <text font-family="Georgia, 'Times New Roman', serif" font-size="6.2" font-weight="500" letter-spacing="0.24em" fill="#ede4d4">
+    <textPath xlink:href="#arcBot" href="#arcBot" startOffset="50%" text-anchor="middle">HANDCRAFTED QUALITY</textPath>
+  </text>
+  <!-- side diamond dividers -->
+  <g fill="#c99c6a" stroke="#c99c6a" opacity="0.8">
+    <line x1="38" y1="105" x2="50" y2="105" stroke-width="0.75" stroke-linecap="round"/>
+    <path d="M54 105l2.8 2.8-2.8 2.8-2.8-2.8z" stroke="none"/>
+    <line x1="150" y1="105" x2="162" y2="105" stroke-width="0.75" stroke-linecap="round"/>
+    <path d="M146 105l2.8 2.8-2.8 2.8-2.8-2.8z" stroke="none"/>
+  </g>
+  <!-- classic high-contrast serif P (vector, no font dependency) -->
+  <path fill="#ede4d4" d="
+    M78 58
+    h18.5
+    c18.5 0 30.5 9.2 30.5 25.2
+    c0 16.4-12.8 25.8-31.2 25.8
+    H90.5
+    V148
+    H78
+    V58
+    Z
+    M90.5 71.5
+    V95.5
+    h5.8
+    c8.6 0 14.2-4.6 14.2-12.2
+    c0-7.4-5.2-11.8-13.8-11.8
+    H90.5
+    Z
+  "/>
+  <!-- year below oval -->
+  <text x="100" y="218" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16.5" font-weight="500" letter-spacing="0.48em" fill="#dbb98e">1 9 8 0</text>
+</svg>
