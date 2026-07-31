@@ -175,7 +175,7 @@ footer > *{
   min-height:100%;
   backface-visibility:hidden;
   transform-origin:50% 50%;
-  will-change:transform,opacity,filter;
+  /* no will-change:transform — it breaks position:sticky for 3D bag */
   background:var(--bg);
 }
 .hero.stack-panel .stack-panel-inner{
@@ -234,20 +234,28 @@ button,.nav-btn,.btn-main,.btn-text,.sub-btn,.pc-cta,.ic-cta,.ic-brand,.ic-guara
 }
 
 /* CURSOR */
-.cur,.cursor-dot{
-  width:6px;height:6px;border-radius:50%;
-  background:#c49060;
-  position:fixed;z-index:9999;pointer-events:none;
-  transform:translate(-50%,-50%);
-  transition:width .2s,height .2s,opacity .2s;
+.cur,.cursor-arrow{
+  position:fixed;
+  z-index:9999;
+  pointer-events:none;
+  width:22px;
+  height:22px;
+  margin:0;
+  transform:translate(0,0) rotate(-8deg);
+  transition:transform .2s var(--ease-premium),opacity .2s;
+  color:#d4b08a;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));
 }
-.cur2,.cursor-ring{
-  width:32px;height:32px;border-radius:50%;
-  border:1px solid rgba(196,144,96,.45);
-  position:fixed;z-index:9998;pointer-events:none;
-  transform:translate(-50%,-50%);
-  transition:width .3s,height .3s,border-color .3s;
+.cur svg{
+  display:block;
+  width:100%;
+  height:100%;
 }
+.cur.is-hover{
+  transform:translate(0,0) rotate(-8deg) scale(1.18);
+  color:#e8c9a0;
+}
+.cur2,.cursor-ring{display:none!important;}
 
 /* NAV */
 nav{
@@ -1238,7 +1246,7 @@ body.splash-active{overflow:hidden;}
 .scroll-explode{
   position:relative;
   z-index:6;
-  height:260vh;
+  height:165vh;
   background:var(--bg);
 }
 .scroll-explode-sticky{
@@ -1246,20 +1254,23 @@ body.splash-active{overflow:hidden;}
   top:0;
   height:100vh;
   height:100dvh;
+  width:100%;
   overflow:hidden;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  display:block;
   isolation:isolate;
+  background:var(--bg);
 }
 .dior-bag-canvas{
+  position:absolute;
+  inset:0;
   display:block;
   width:100%;
   height:100%;
   touch-action:pan-y;
+  pointer-events:none;
 }
 @media(max-width:768px){
-  .scroll-explode{height:230vh;}
+  .scroll-explode{height:148vh;}
 }
 @media(prefers-reduced-motion:reduce){
   .scroll-explode{height:100vh;}
@@ -1268,7 +1279,7 @@ body.splash-active{overflow:hidden;}
 /* ======================== SERVICES ======================== */
 .services{
   position:relative;
-  padding:clamp(56px,8vw,96px) 0 var(--section-y);
+  padding:clamp(28px,4vw,48px) 0 var(--section-y);
   margin:0;
   max-width:none;
   width:100%;
@@ -2306,8 +2317,12 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
   </div>
 </div>
 
-<div class="cur cursor-dot" id="cur"></div>
-<div class="cur2 cursor-ring" id="cur2"></div>
+<div class="cur cursor-arrow" id="cur" aria-hidden="true">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M4 2.5v17.2l4.4-4.2 3.2 7.6 2.7-1.1-3.2-7.5H19L4 2.5z" fill="currentColor"/>
+    <path d="M5.2 5.1l9.6 6.6h-5.1l-.7 1.6-2.2 2.1V5.1z" fill="#1a1510" opacity=".22"/>
+  </svg>
+</div>
 
 <div class="site-thread-global" id="siteThreadGlobal" aria-hidden="true">
   <svg id="siteThreadSvg" preserveAspectRatio="none">
@@ -2384,20 +2399,6 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
     <p class="about-lead">В PATINA ATELIER</p>
     <p class="about-text">Мы бережно восстанавливаем сумки, обувь и аксессуары из натуральной кожи — ручной работой, с уважением к истории каждой вещи. Работаем с изделиями, которые важны: классика европейских домов, винтаж, семейные реликвии.</p>
     <blockquote class="about-quote">«Хорошая реставрация не видна. Видна только вещь — такой, какой она должна быть.»</blockquote>
-    <div class="about-stats values-stats-row">
-      <div class="hs">
-        <div class="hs-n">1200+</div>
-        <div class="hs-l">изделий восстановлено</div>
-      </div>
-      <div class="hs">
-        <div class="hs-n">45+ лет</div>
-        <div class="hs-l">опыта мастерской</div>
-      </div>
-      <div class="hs">
-        <div class="hs-n">100%</div>
-        <div class="hs-l">ручная работа</div>
-      </div>
-    </div>
     <a href="#services" class="about-btn">Узнать больше</a>
   </div>
   <div class="about-showcase fu">
@@ -2961,39 +2962,21 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="three.min.js"></script>
 <script src="GLTFLoader.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="gsap.min.js"></script>
+<script src="ScrollTrigger.min.js"></script>
 <script>
-/* ── CURSOR ── */
-const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
-let mx=0,my=0,rx=0,ry=0;
+/* ── CURSOR (gold arrow) ── */
+const cur=document.getElementById('cur');
 document.addEventListener('mousemove',e=>{
-  mx=e.clientX;my=e.clientY;
-  if(cur){
-    cur.style.left=mx+'px';
-    cur.style.top=my+'px';
-  }
+  if(!cur)return;
+  cur.style.left=e.clientX+'px';
+  cur.style.top=e.clientY+'px';
 });
-(function cursorLoop(){
-  rx+=(mx-rx)*.12;
-  ry+=(my-ry)*.12;
-  if(cur2){
-    cur2.style.left=rx+'px';
-    cur2.style.top=ry+'px';
-  }
-  requestAnimationFrame(cursorLoop);
-})();
-document.querySelectorAll('a,button,input,select,textarea').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{
-    if(cur){cur.style.width='8px';cur.style.height='8px';}
-    if(cur2){cur2.style.width='52px';cur2.style.height='52px';}
-  });
-  el.addEventListener('mouseleave',()=>{
-    if(cur){cur.style.width='6px';cur.style.height='6px';}
-    if(cur2){cur2.style.width='32px';cur2.style.height='32px';}
-  });
+document.querySelectorAll('a,button,input,select,textarea,.reva-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur&&cur.classList.add('is-hover'));
+  el.addEventListener('mouseleave',()=>cur&&cur.classList.remove('is-hover'));
 });
 
 /* ── NAV ── */
@@ -3110,7 +3093,18 @@ if(heroVideo){
 (function initDiorBag3D(){
   const section=document.getElementById('scrollExplode');
   const canvas=document.getElementById('diorBagCanvas');
-  if(!section||!canvas||typeof THREE==='undefined'||typeof THREE.GLTFLoader==='undefined')return;
+  if(!section||!canvas){
+    console.error('[PATINA] 3D: #scrollExplode or canvas missing');
+    return;
+  }
+  if(typeof THREE==='undefined'){
+    console.error('[PATINA] 3D: THREE.js failed to load (check three.min.js)');
+    return;
+  }
+  if(typeof THREE.GLTFLoader==='undefined'){
+    console.error('[PATINA] 3D: GLTFLoader missing');
+    return;
+  }
 
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mobile=window.matchMedia('(max-width:768px)').matches;
@@ -3125,49 +3119,52 @@ if(heroVideo){
     Staggered slow-mo fly-apart on scroll.
   */
   const EXPLODE={
-    /* Hardware — slow drift to the right */
+    /* Directions push parts past viewport edges at full explode */
     metal:{
-      x:1.35,y:0.2,z:0.9,
-      rx:0.25,ry:0.38,rz:0.14,
+      x:4.2,y:1.1,z:1.4,
+      rx:0.45,ry:0.7,rz:0.28,
       delay:0.0
     },
     plastic:{
-      x:-1.2,y:0.95,z:0.6,
-      rx:0.32,ry:-0.2,rz:0.12,
+      x:-4.0,y:2.6,z:1.1,
+      rx:0.55,ry:-0.4,rz:0.22,
       delay:0.06
     },
     stitches:{
-      x:0.35,y:0.12,z:0.5,
-      rx:0.08,ry:0.18,rz:-0.06,
+      x:3.2,y:-2.4,z:1.2,
+      rx:0.2,ry:0.35,rz:-0.18,
       delay:0.12
     },
     body:{
-      x:-0.22,y:-0.32,z:0.16,
-      rx:0.08,ry:-0.07,rz:0.04,
+      x:-0.6,y:-3.8,z:0.8,
+      rx:0.25,ry:-0.2,rz:0.12,
       delay:0.2
     }
   };
 
   /* Final palette: cognac — no pink on handle */
   const COGNAC={
-    body:0x7a4a32,
-    plastic:0x8a5840,
-    stitches:0x4a2e1c,
-    metal:0xc9a06a,
-    exposure:1.02
+    body:0x9a6040,
+    plastic:0xa86e4c,
+    stitches:0x5c3824,
+    metal:0xd4ae78,
+    exposure:1.25
   };
 
   let explodeAmount=0;
   let autoSpin=0;
-  let scrollProgress=0;
+  let targetProgress=0;
+  let smoothProgress=0;
   let modelReady=false;
   let bagParts=[];
+  const PROGRESS_LERP=0.038;
+  const SPIN_SPEED=0.0038;
 
   const sticky=section.querySelector('.scroll-explode-sticky');
   const scene=new THREE.Scene();
   const camera=new THREE.PerspectiveCamera(36,1,0.1,100);
-  camera.position.set(0.55,-0.12,4.4);
-  camera.lookAt(-0.28,-0.28,0);
+  camera.position.set(0,0.05,4.6);
+  camera.lookAt(0,-0.05,0);
 
   const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
   renderer.setClearColor(0x000000,0);
@@ -3175,14 +3172,14 @@ if(heroVideo){
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure=COGNAC.exposure;
 
-  scene.add(new THREE.AmbientLight(0xf0e6d6,0.48));
-  const keyLight=new THREE.DirectionalLight(0xffe4c4,1.05);
+  scene.add(new THREE.AmbientLight(0xf0e6d6,0.6));
+  const keyLight=new THREE.DirectionalLight(0xffe4c4,1.15);
   keyLight.position.set(3.5,4.5,5);
   scene.add(keyLight);
-  const fillLight=new THREE.DirectionalLight(0xd4c4a8,0.36);
+  const fillLight=new THREE.DirectionalLight(0xd4c4a8,0.42);
   fillLight.position.set(-4,1.5,2.5);
   scene.add(fillLight);
-  const rimLight=new THREE.DirectionalLight(0xc99c6a,0.42);
+  const rimLight=new THREE.DirectionalLight(0xc99c6a,0.45);
   rimLight.position.set(0,-2,-4);
   scene.add(rimLight);
 
@@ -3190,8 +3187,8 @@ if(heroVideo){
   const bagRoot=new THREE.Group();
   bagPivot.add(bagRoot);
   scene.add(bagPivot);
-  bagPivot.position.set(-0.32,-0.28,0);
-  const BAG_BASE_Y=-0.28;
+  bagPivot.position.set(0,-0.08,0);
+  const BAG_BASE_Y=-0.08;
 
   function classifyPart(name){
     const n=(name||'').toLowerCase();
@@ -3213,16 +3210,13 @@ if(heroVideo){
 
   function explodeCurve(p){
     /*
-      Compact section, continuous slow motion:
-      0.00–0.58  explode immediately & evenly
-      0.58–0.64  soft peak
-      0.64–1.00  reassemble (most of remaining scroll)
-      "Slow" comes from high scrub lag, not from a steep ease.
+      Scroll down → explode off edges; section is short so services
+      arrives as soon as parts vanish. Scroll up → reassemble.
+      Explode spans ~90% of section to keep the same feel in less height.
     */
     if(p<=0)return 0;
-    if(p<0.58)return softEase(p/0.58);
-    if(p<0.64)return 1;
-    return 1-softEase((p-0.64)/0.36);
+    if(p<0.9)return softEase(p/0.9);
+    return 1;
   }
 
   function applyBagPalette(){
@@ -3277,15 +3271,18 @@ if(heroVideo){
       });
     });
 
+    model.updateMatrixWorld(true);
     const box=new THREE.Box3().setFromObject(model);
     const center=box.getCenter(new THREE.Vector3());
     const size=box.getSize(new THREE.Vector3());
-    const maxDim=Math.max(size.x,size.y,size.z);
-    const fitScale=(mobile?1.55:1.85)/maxDim;
+    const maxDim=Math.max(size.x,size.y,size.z,0.001);
+    /* Comfortable mid-frame size — whole bag visible, centered */
+    const fitScale=(mobile?1.35:1.55)/maxDim;
 
     model.position.sub(center);
     model.scale.setScalar(fitScale);
     bagRoot.add(model);
+    bagRoot.updateMatrixWorld(true);
 
     bagParts=[];
     model.traverse(child=>{
@@ -3302,14 +3299,14 @@ if(heroVideo){
 
     modelReady=true;
     applyBagPalette();
-    applyScroll(scrollProgress);
+    applyVisuals(smoothProgress);
     resize();
   }
 
-  function applyScroll(p){
-    scrollProgress=Math.min(1,Math.max(0,p));
-    explodeAmount=explodeCurve(scrollProgress);
-    const dist=mobile?0.68:1.05;
+  function applyVisuals(p){
+    const progress=Math.min(1,Math.max(0,p));
+    explodeAmount=explodeCurve(progress);
+    const dist=mobile?0.95:1.25;
 
     bagParts.forEach(part=>{
       const ex=EXPLODE[part.key]||EXPLODE.body;
@@ -3319,8 +3316,8 @@ if(heroVideo){
       const span=Math.max(0.35,1-delay);
       const localRaw=Math.max(0,Math.min(1,(explodeAmount-delay)/span));
       const local=softEase(localRaw);
-      const travel=isBody?dist*0.7:isFly?dist:dist*0.85;
-      const twist=isBody?0.65:isFly?0.75:0.85;
+      const travel=isBody?dist*0.85:isFly?dist:dist*0.95;
+      const twist=isBody?0.7:isFly?0.85:0.9;
 
       part.mesh.position.set(
         part.pos0.x+ex.x*local*travel,
@@ -3333,52 +3330,73 @@ if(heroVideo){
         part.rot0.z+ex.rz*local*twist
       );
 
-      const fadeStart=0.88;
-      const fade=local<=fadeStart?1:Math.max(0.7,1-(local-fadeStart)/(1-fadeStart));
+      /* Fade out as parts leave the frame */
+      const fade=local<0.5?1:Math.max(0,1-(local-0.5)/0.5);
+      part.mesh.visible=fade>0.02;
       part.mats.forEach(mat=>{
         if(!mat)return;
         mat.opacity=fade;
-        mat.depthWrite=fade>0.5;
+        mat.depthWrite=fade>0.35;
       });
     });
 
     if(modelReady){
-      const spinScale=1-explodeAmount*0.45;
-      bagRoot.rotation.y=scrollProgress*Math.PI*1.35+autoSpin*spinScale;
-      bagRoot.rotation.x=Math.sin(scrollProgress*Math.PI)*0.04*(1-explodeAmount*0.35);
-      bagPivot.position.y=BAG_BASE_Y+Math.sin(scrollProgress*Math.PI)*0.03*(1-explodeAmount*0.4);
-      bagPivot.position.z=explodeAmount*0.28;
+      const calm=1-explodeAmount*0.45;
+      bagRoot.rotation.x=Math.sin(progress*Math.PI)*0.02*calm;
+      bagPivot.position.y=BAG_BASE_Y+Math.sin(progress*Math.PI)*0.015*calm;
+      bagPivot.position.z=explodeAmount*0.35;
     }
   }
 
   function resize(){
     if(!sticky)return;
-    const w=sticky.clientWidth,h=sticky.clientHeight;
+    const w=Math.max(1,sticky.clientWidth||section.clientWidth||window.innerWidth);
+    const h=Math.max(1,sticky.clientHeight||window.innerHeight);
+    if(w<2||h<2)return;
     camera.aspect=w/h;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-    renderer.setSize(w,h,false);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    renderer.setSize(w,h,true);
   }
 
   let rafId=0;
   function tick(){
     rafId=requestAnimationFrame(tick);
     if(modelReady&&!reducedMotion){
-      autoSpin+=0.0011*Math.max(0.2,1-explodeAmount*0.85);
-      const spinScale=1-explodeAmount*0.55;
-      bagRoot.rotation.y=scrollProgress*Math.PI*1.65+autoSpin*spinScale;
+      /* Critically damped progress — awkward scroll cannot whip the bag */
+      const delta=targetProgress-smoothProgress;
+      if(Math.abs(delta)>0.00001){
+        smoothProgress+=delta*PROGRESS_LERP;
+      }else{
+        smoothProgress=targetProgress;
+      }
+      applyVisuals(smoothProgress);
+
+      /* Constant gentle idle turn only */
+      const spinFade=Math.max(0.25,1-explodeAmount*0.7);
+      autoSpin+=SPIN_SPEED*spinFade;
+      bagRoot.rotation.y=autoSpin;
+    }else if(modelReady){
+      applyVisuals(targetProgress);
     }
     renderer.render(scene,camera);
   }
 
   resize();
   window.addEventListener('resize',resize,{passive:true});
+  if(typeof ResizeObserver!=='undefined'&&sticky){
+    new ResizeObserver(()=>resize()).observe(sticky);
+  }
   tick();
 
   const loader=new THREE.GLTFLoader();
   loader.load(
     'dior_handbag.glb',
-    setupModel,
+    gltf=>{
+      setupModel(gltf);
+      requestAnimationFrame(resize);
+      console.info('[PATINA] 3D bag ready');
+    },
     undefined,
     err=>console.error('Bag 3D: model load failed',err)
   );
@@ -3389,15 +3407,15 @@ if(heroVideo){
       trigger:section,
       start:'top top',
       end:'bottom bottom',
-      scrub:4.8,
-      onUpdate:self=>applyScroll(self.progress)
+      scrub:true,
+      onUpdate:self=>{targetProgress=self.progress;}
     });
     window.addEventListener('resize',()=>ScrollTrigger.refresh(),{passive:true});
   }else{
     const onScroll=()=>{
       const scrollable=section.offsetHeight-window.innerHeight;
       const rect=section.getBoundingClientRect();
-      applyScroll(scrollable>0?Math.min(1,Math.max(0,-rect.top/scrollable)):0);
+      targetProgress=scrollable>0?Math.min(1,Math.max(0,-rect.top/scrollable)):0;
     };
     window.addEventListener('scroll',onScroll,{passive:true});
     onScroll();
@@ -3405,6 +3423,7 @@ if(heroVideo){
 
   window.diorBag3D={
     bagRoot,
+    resize,
     dispose:()=>{cancelAnimationFrame(rafId);renderer.dispose();}
   };
 })();
@@ -3519,26 +3538,72 @@ if(heroVideo){
         invalidateOnRefresh:true,
         onEnter:()=>panel.classList.add('is-pinned'),
         onEnterBack:()=>panel.classList.add('is-pinned'),
-        onLeave:()=>panel.classList.remove('is-pinned'),
-        onLeaveBack:()=>panel.classList.remove('is-pinned'),
+        onLeave:()=>{
+          panel.classList.remove('is-pinned');
+          /* Clear transform so sticky 3D canvas can pin to viewport */
+          gsap.set(nextInner,{clearProps:'transform,opacity,filter'});
+          if(next.id==='scrollExplode'&&window.diorBag3D?.resize)window.diorBag3D.resize();
+        },
+        onLeaveBack:()=>{
+          panel.classList.remove('is-pinned');
+          gsap.set(prevInner,{clearProps:'transform,opacity,filter'});
+        },
         onUpdate:self=>{
           const t=EASE(gsap.utils.clamp(0,1,self.progress));
+          /* Never put transform on the 3D section — it kills position:sticky */
+          const keepNextClean=next.id==='scrollExplode';
+          const keepPrevClean=panel.id==='scrollExplode';
 
-          gsap.set(prevInner,{
-            y:-pushY*t,
-            scale:1-scaleOut*t,
-            opacity:1-opacityOut*t,
-            filter:'brightness('+(1-brightOut*t)+')',
-            transformOrigin:'50% 0%'
-          });
-
-          gsap.set(nextInner,{
-            y:(1-t)*slideIn,
-            scale:1-scaleIn*(1-t),
-            opacity:1-opacityIn*(1-t),
-            filter:'brightness('+(0.92+0.08*t)+')',
-            transformOrigin:'50% 100%'
-          });
+          if(t>=0.999){
+            if(!keepPrevClean){
+              gsap.set(prevInner,{
+                y:-pushY,
+                scale:1-scaleOut,
+                opacity:1-opacityOut,
+                filter:'brightness('+(1-brightOut)+')',
+                transformOrigin:'50% 0%'
+              });
+            }else{
+              gsap.set(prevInner,{clearProps:'transform,opacity,filter'});
+            }
+            gsap.set(nextInner,{clearProps:'transform,opacity,filter'});
+          }else if(t<=0.001){
+            gsap.set(prevInner,{clearProps:'transform,opacity,filter'});
+            if(!keepNextClean){
+              gsap.set(nextInner,{
+                y:slideIn,
+                scale:1-scaleIn,
+                opacity:1-opacityIn,
+                filter:'brightness(0.92)',
+                transformOrigin:'50% 100%'
+              });
+            }else{
+              gsap.set(nextInner,{clearProps:'transform,opacity,filter'});
+            }
+          }else{
+            if(!keepPrevClean){
+              gsap.set(prevInner,{
+                y:-pushY*t,
+                scale:1-scaleOut*t,
+                opacity:1-opacityOut*t,
+                filter:'brightness('+(1-brightOut*t)+')',
+                transformOrigin:'50% 0%'
+              });
+            }else{
+              gsap.set(prevInner,{clearProps:'transform,opacity,filter'});
+            }
+            if(!keepNextClean){
+              gsap.set(nextInner,{
+                y:(1-t)*slideIn,
+                scale:1-scaleIn*(1-t),
+                opacity:1-opacityIn*(1-t),
+                filter:'brightness('+(0.92+0.08*t)+')',
+                transformOrigin:'50% 100%'
+              });
+            }else{
+              gsap.set(nextInner,{clearProps:'transform,opacity,filter'});
+            }
+          }
 
           next.style.setProperty('--stack-depth',String(t));
           if(edge)edge.style.setProperty('--stack-edge',String(t*0.9));
@@ -3548,7 +3613,10 @@ if(heroVideo){
       stackTriggers.push(pinST);
     });
 
-    requestAnimationFrame(()=>ScrollTrigger.refresh());
+    requestAnimationFrame(()=>{
+      ScrollTrigger.refresh();
+      if(window.diorBag3D?.resize)window.diorBag3D.resize();
+    });
   }
 
   function startStack(){
