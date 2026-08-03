@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PATINA — Мастерская реставрации кожи · Санкт-Петербург</title>
+<title>PATINA — Leather Restoration Atelier · St. Petersburg</title>
 <link rel="icon" href="logo/patina-seal-year-below-light.png?v=5" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -542,12 +542,12 @@ body.hero-animate .hero-eyebrow::before{
 .hero-eyebrow::after{width:32px;}
 @keyframes heroLineGrow{to{width:32px;}}
 
-/* Hero A — без крупного PATINA */
+/* Hero A — no large PATINA wordmark */
 .hero[data-hero-variant="a"] .hero-body{margin-top:0;}
 .hero[data-hero-variant="a"] .hero-eyebrow{margin-bottom:clamp(22px,3.5vh,36px);}
 .hero[data-hero-variant="a"] .hero-seal{height:clamp(120px,19vh,176px);}
 
-/* Hero B — тихий PATINA */
+/* Hero B — quiet PATINA */
 .hero-brand{
   font-family:var(--font-serif);
   font-size:clamp(52px,10vw,128px);
@@ -592,7 +592,7 @@ body.hero-animate .hero-brand-letter{
 .hero[data-hero-variant="a"] .hero-brand{display:none;}
 .hero[data-hero-variant="b"] .hero-brand{display:block;}
 
-/* Переключатель вариантов hero — отключён, оставлен только A */
+/* Hero variant switcher disabled — A only */
 .hero-variant-switch{display:none!important;}
 .hero-sr-only{
   position:absolute;width:1px;height:1px;padding:0;margin:-1px;
@@ -950,7 +950,7 @@ body.splash-active{overflow:hidden;}
 .reva-card-link:hover{color:var(--cream);gap:10px;}
 .reva-card-link:hover span{transform:translate(2px,-2px);}
 
-/* pricing reva cards — без фото */
+/* pricing reva cards — no photo */
 .reva-card--price .reva-card-body{padding-top:32px;}
 .reva-card--price .reva-card-price{
   font-family:var(--font-serif);
@@ -2225,7 +2225,7 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
   letter-spacing:.12em;color:var(--t2);
 }
 
-/* ======================== HOVER SCALE на карточках ======================== */
+/* ======================== HOVER SCALE on cards ======================== */
 .val-item,.ic,.pc,.srv,.ba-item,.rev-card{
   transition:transform .3s ease, background .3s;
 }
@@ -2317,7 +2317,7 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
 </head>
 <body class="splash-active">
 
-<a class="skip-link" href="#main">Перейти к содержанию</a>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <div class="splash" id="splash" aria-hidden="false">
   <div class="splash-logo">
@@ -2341,30 +2341,30 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
 
 <!-- NAV -->
 <nav id="nav">
-  <a href="#" class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" aria-label="PATINA atelier — наверх">
+  <a href="#" class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" aria-label="PATINA atelier — back to top">
     PATINA
     <span class="nav-logo-sub">atelier</span>
   </a>
-  <button class="nav-burger" id="navBurger" aria-label="Меню" aria-expanded="false">
+  <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
   <ul class="nav-links">
-    <li><a href="#services">Услуги</a></li>
-    <li><a href="#portfolio" onclick="openPortfolio();return false;">Работы</a></li>
-    <li><a href="#know" onclick="openKnowModal();return false;">Процесс</a></li>
-    <li><a href="#pricing" onclick="openPricingModal();return false;">Стоимость</a></li>
-    <li><a href="#contact">Заказ</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio" onclick="openPortfolio();return false;">Work</a></li>
+    <li><a href="#know" onclick="openKnowModal();return false;">Process</a></li>
+    <li><a href="#pricing" onclick="openPricingModal();return false;">Pricing</a></li>
+    <li><a href="#contact">Order</a></li>
   </ul>
-  <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Оставить заявку</button>
+  <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book a consultation</button>
 </nav>
 
 <div class="nav-mobile" id="navMobile" aria-hidden="true">
-  <a href="#services" class="nav-mobile-link">Услуги</a>
-  <a href="#portfolio" class="nav-mobile-link" onclick="openPortfolio();closeMobileMenu();return false;">Работы</a>
-  <a href="#know" class="nav-mobile-link" onclick="openKnowModal();closeMobileMenu();return false;">Процесс</a>
-  <a href="#pricing" class="nav-mobile-link" onclick="openPricingModal();closeMobileMenu();return false;">Стоимость</a>
-  <a href="#contact" class="nav-mobile-link">Заказ</a>
-  <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});closeMobileMenu();">Оставить заявку</button>
+  <a href="#services" class="nav-mobile-link">Services</a>
+  <a href="#portfolio" class="nav-mobile-link" onclick="openPortfolio();closeMobileMenu();return false;">Work</a>
+  <a href="#know" class="nav-mobile-link" onclick="openKnowModal();closeMobileMenu();return false;">Process</a>
+  <a href="#pricing" class="nav-mobile-link" onclick="openPricingModal();closeMobileMenu();return false;">Pricing</a>
+  <a href="#contact" class="nav-mobile-link">Order</a>
+  <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});closeMobileMenu();">Book a consultation</button>
 </div>
 
 <main id="main">
@@ -2379,16 +2379,16 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
 
   <div class="hero-content">
     <img src="logo/patina-seal-year-below-light.png?v=5" alt="" class="patina-seal patina-seal--hero hero-seal" aria-hidden="true">
-    <div class="hero-eyebrow">Ручная работа — С 1980 года</div>
+    <div class="hero-eyebrow">Handcrafted — since 1980</div>
     <p class="hero-brand">
       <span class="hero-brand-letter" style="--i:0">P</span><span class="hero-brand-letter" style="--i:1">A</span><span class="hero-brand-letter" style="--i:2">T</span><span class="hero-brand-letter" style="--i:3">I</span><span class="hero-brand-letter" style="--i:4">N</span><span class="hero-brand-letter" style="--i:5">A</span>
     </p>
-    <h1 class="hero-sr-only">PATINA atelier — мастерская реставрации кожи</h1>
+    <h1 class="hero-sr-only">PATINA atelier — leather restoration workshop</h1>
     <div class="hero-body">
-      <p class="hero-desc hero-desc--below"><span class="hero-desc-line">Бережно восстанавливаем сумки, обувь</span><span class="hero-desc-line">и аксессуары.</span><span class="hero-desc-line">С вниманием к деталям и истории.</span></p>
+      <p class="hero-desc hero-desc--below"><span class="hero-desc-line">We carefully restore handbags, shoes</span><span class="hero-desc-line">and accessories.</span><span class="hero-desc-line">With attention to detail and history.</span></p>
       <div class="hero-actions">
-        <a href="#contact" class="btn-main btn-main--glass">Получить консультацию</a>
-        <a href="#services" class="btn-main btn-main--outline">Примеры реставрации</a>
+        <a href="#contact" class="btn-main btn-main--glass">Get a consultation</a>
+        <a href="#services" class="btn-main btn-main--outline">See restoration work</a>
       </div>
     </div>
   </div>
@@ -2397,28 +2397,28 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
 <!-- =================== ABOUT =================== -->
 <section class="about" id="about">
   <div class="about-inner fu">
-    <span class="about-eyebrow">О мастерской</span>
-    <h2 class="about-title">Где вещь<br>возвращается к себе</h2>
-    <p class="about-lead">В PATINA ATELIER</p>
-    <p class="about-text">Мы бережно восстанавливаем сумки, обувь и аксессуары из натуральной кожи — ручной работой, с уважением к истории каждой вещи. Работаем с изделиями, которые важны: классика европейских домов, винтаж, семейные реликвии.</p>
-    <blockquote class="about-quote">«Хорошая реставрация не видна. Видна только вещь — такой, какой она должна быть.»</blockquote>
-    <a href="#services" class="about-btn">Узнать больше</a>
+    <span class="about-eyebrow">About the atelier</span>
+    <h2 class="about-title">Where a piece<br>returns to itself</h2>
+    <p class="about-lead">AT PATINA ATELIER</p>
+    <p class="about-text">We carefully restore handbags, shoes, and accessories in natural leather — by hand, with respect for each piece’s history. We work with objects that matter: European house classics, vintage finds, and family heirlooms.</p>
+    <blockquote class="about-quote">“Good restoration is invisible. What you see is the piece — as it was meant to be.”</blockquote>
+    <a href="#services" class="about-btn">Learn more</a>
   </div>
   <div class="about-showcase fu">
     <div class="about-showcase-row">
       <div class="about-showcase-photos">
         <div class="about-photo">
-          <img src="master.JPG" alt="Мастер в ателье" loading="lazy">
+          <img src="master.JPG" alt="Artisan in the atelier" loading="lazy">
         </div>
         <div class="about-photo">
-          <img src="master2.JPG" alt="Атмосфера мастерской" loading="lazy">
+          <img src="master2.JPG" alt="Atelier atmosphere" loading="lazy">
         </div>
       </div>
       <div class="about-showcase-copy">
-        <p>Каждое изделие начинается с диагностики — мастер проводит тест<br>
-        на незаметном участке, прежде чем взяться за работу.<br>
-        На каждом этапе вы в курсе: фото до, промежуточные кадры, согласование.<br>
-        К нам приносят вещи с историей — и забирают с уверенностью, что доверие оправдано.</p>
+        <p>Every piece begins with a diagnosis — the artisan tests an inconspicuous area<br>
+        before any work starts.<br>
+        You stay informed at every stage: before photos, progress shots, and approvals.<br>
+        Pieces arrive with a history — and leave with trust restored.</p>
       </div>
     </div>
     <div class="about-showcase-brand">
@@ -2429,7 +2429,7 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
 </section>
 
 <!-- =================== DIOR 3D =================== -->
-<section class="scroll-explode" id="scrollExplode" aria-label="3D модель сумки">
+<section class="scroll-explode" id="scrollExplode" aria-label="3D handbag model">
   <div class="scroll-explode-sticky">
     <canvas class="dior-bag-canvas" id="diorBagCanvas" aria-hidden="true"></canvas>
   </div>
@@ -2445,74 +2445,74 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
 
       <article class="reva-card" data-srv-i="0">
         <div class="reva-card-img">
-          <img src="1.JPG" alt="Реставрация сумок" loading="lazy">
-          <span class="reva-card-tag">Реставрация</span>
+          <img src="1.JPG" alt="Handbag restoration" loading="lazy">
+          <span class="reva-card-tag">Restoration</span>
         </div>
         <div class="reva-card-body">
-          <h3 class="reva-card-title">РЕСТАВРАЦИЯ СУМОК</h3>
-          <p class="reva-card-desc">Восстановление формы, покраска, замена ручек и ремешков, ремонт фурнитуры.</p>
-          <span class="reva-card-meta">от 4 500 ₽ · от 5 дней</span>
-          <a href="#contact" class="reva-card-link">Записаться <span>↗</span></a>
+          <h3 class="reva-card-title">HANDBAG RESTORATION</h3>
+          <p class="reva-card-desc">Reshaping, dyeing, handle and strap replacement, hardware repair.</p>
+          <span class="reva-card-meta">from 4,500 ₽ · from 5 days</span>
+          <a href="#contact" class="reva-card-link">Book now <span>↗</span></a>
         </div>
       </article>
 
       <article class="reva-card" data-srv-i="1">
         <div class="reva-card-img">
-          <img src="2.JPG" alt="Ремонт обуви" loading="lazy">
-          <span class="reva-card-tag">Ремонт</span>
+          <img src="2.JPG" alt="Shoe repair" loading="lazy">
+          <span class="reva-card-tag">Repair</span>
         </div>
         <div class="reva-card-body">
-          <h3 class="reva-card-title">РЕМОНТ ОБУВИ</h3>
-          <p class="reva-card-desc">Покраска и тонирование, замена подошвы и каблуков, реставрация мысков.</p>
-          <span class="reva-card-meta">от 2 800 ₽ · от 3 дней</span>
-          <a href="#contact" class="reva-card-link">Записаться <span>↗</span></a>
+          <h3 class="reva-card-title">SHOE REPAIR</h3>
+          <p class="reva-card-desc">Dyeing and toning, sole and heel replacement, toe restoration.</p>
+          <span class="reva-card-meta">from 2,800 ₽ · from 3 days</span>
+          <a href="#contact" class="reva-card-link">Book now <span>↗</span></a>
         </div>
       </article>
 
       <article class="reva-card" data-srv-i="2">
         <div class="reva-card-img">
-          <img src="3.JPG" alt="Покраска кожи" loading="lazy">
-          <span class="reva-card-tag">Покраска</span>
+          <img src="3.JPG" alt="Leather dyeing" loading="lazy">
+          <span class="reva-card-tag">Dyeing</span>
         </div>
         <div class="reva-card-body">
-          <h3 class="reva-card-title">ПОКРАСКА КОЖИ</h3>
-          <p class="reva-card-desc">Полная перекраска или деликатное тонирование. Цвет подбираем по образцу.</p>
-          <span class="reva-card-meta">от 3 200 ₽ · от 4 дней</span>
-          <a href="#contact" class="reva-card-link">Записаться <span>↗</span></a>
+          <h3 class="reva-card-title">LEATHER DYEING</h3>
+          <p class="reva-card-desc">Full redye or delicate toning. Color matched to your sample.</p>
+          <span class="reva-card-meta">from 3,200 ₽ · from 4 days</span>
+          <a href="#contact" class="reva-card-link">Book now <span>↗</span></a>
         </div>
       </article>
 
       <article class="reva-card" data-srv-i="3">
         <div class="reva-card-img">
-          <img src="4.JPG" alt="Замена фурнитуры" loading="lazy">
-          <span class="reva-card-tag">Фурнитура</span>
+          <img src="4.JPG" alt="Hardware replacement" loading="lazy">
+          <span class="reva-card-tag">Hardware</span>
         </div>
         <div class="reva-card-body">
-          <h3 class="reva-card-title">ЗАМЕНА ФУРНИТУРЫ</h3>
-          <p class="reva-card-desc">Замки, молнии, карабины, кольца, клёпки — под оригинал или из каталога.</p>
-          <span class="reva-card-meta">от 1 800 ₽ · от 2 дней</span>
-          <a href="#contact" class="reva-card-link">Записаться <span>↗</span></a>
+          <h3 class="reva-card-title">HARDWARE REPLACEMENT</h3>
+          <p class="reva-card-desc">Locks, zippers, clasps, rings, rivets — matched to original or from catalog.</p>
+          <span class="reva-card-meta">from 1,800 ₽ · from 2 days</span>
+          <a href="#contact" class="reva-card-link">Book now <span>↗</span></a>
         </div>
       </article>
 
       <article class="reva-card" data-srv-i="4">
         <div class="reva-card-img">
-          <img src="5.JPG" alt="Профессиональная чистка" loading="lazy">
-          <span class="reva-card-tag">Уход</span>
+          <img src="5.JPG" alt="Professional cleaning" loading="lazy">
+          <span class="reva-card-tag">Care</span>
         </div>
         <div class="reva-card-body">
-          <h3 class="reva-card-title">ПРОФЕССИОНАЛЬНАЯ ЧИСТКА</h3>
-          <p class="reva-card-desc">Глубокая чистка, удаление пятен, кондиционирование и защитная обработка.</p>
-          <span class="reva-card-meta">от 1 500 ₽ · 1–2 дня</span>
-          <a href="#contact" class="reva-card-link">Записаться <span>↗</span></a>
+          <h3 class="reva-card-title">PROFESSIONAL CLEANING</h3>
+          <p class="reva-card-desc">Deep cleaning, stain removal, conditioning, and protective finish.</p>
+          <span class="reva-card-meta">from 1,500 ₽ · 1–2 days</span>
+          <a href="#contact" class="reva-card-link">Book now <span>↗</span></a>
         </div>
       </article>
 
     </div>
     <div class="hscroll-arrows">
-      <span class="hscroll-hint">Листайте →</span>
-      <button class="srv-arr" id="srvPrev" aria-label="Назад">←</button>
-      <button class="srv-arr" id="srvNext" aria-label="Вперёд">→</button>
+      <span class="hscroll-hint">Swipe →</span>
+      <button class="srv-arr" id="srvPrev" aria-label="Previous">←</button>
+      <button class="srv-arr" id="srvNext" aria-label="Next">→</button>
     </div>
   </div>
 </section>
@@ -2524,48 +2524,48 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
 
       <article class="reva-card">
         <div class="reva-card-img">
-          <img src="до после 1.JPG" alt="Сумка из кожи ягнёнка" loading="lazy">
-          <span class="reva-card-tag">До / После</span>
+          <img src="до после 1.JPG" alt="Lambskin handbag" loading="lazy">
+          <span class="reva-card-tag">Before / After</span>
         </div>
         <div class="reva-card-body">
-          <h3 class="reva-card-title">СУМКА ИЗ КОЖИ ЯГНЁНКА</h3>
-          <p class="reva-card-desc">Полная реставрация, покраска, замена ручек</p>
-          <span class="reva-card-meta">Срок: 10 дней</span>
-          <a href="#contact" class="reva-card-link">Обсудить проект <span>↗</span></a>
+          <h3 class="reva-card-title">LAMBSKIN HANDBAG</h3>
+          <p class="reva-card-desc">Full restoration, dyeing, handle replacement</p>
+          <span class="reva-card-meta">Timeline: 10 days</span>
+          <a href="#contact" class="reva-card-link">Discuss a project <span>↗</span></a>
         </div>
       </article>
 
       <article class="reva-card">
         <div class="reva-card-img">
-          <img src="до после 2.JPG" alt="Классические дерби" loading="lazy">
-          <span class="reva-card-tag">До / После</span>
+          <img src="до после 2.JPG" alt="Classic derby shoes" loading="lazy">
+          <span class="reva-card-tag">Before / After</span>
         </div>
         <div class="reva-card-body">
-          <h3 class="reva-card-title">КЛАССИЧЕСКИЕ ДЕРБИ</h3>
-          <p class="reva-card-desc">Реставрация верха, замена подошвы, полировка</p>
-          <span class="reva-card-meta">Срок: 7 дней</span>
-          <a href="#contact" class="reva-card-link">Обсудить проект <span>↗</span></a>
+          <h3 class="reva-card-title">CLASSIC DERBY SHOES</h3>
+          <p class="reva-card-desc">Upper restoration, sole replacement, polishing</p>
+          <span class="reva-card-meta">Timeline: 7 days</span>
+          <a href="#contact" class="reva-card-link">Discuss a project <span>↗</span></a>
         </div>
       </article>
 
       <article class="reva-card">
         <div class="reva-card-img">
-          <img src="до после 3.JPG" alt="Клатч из кожи питона" loading="lazy">
-          <span class="reva-card-tag">До / После</span>
+          <img src="до после 3.JPG" alt="Python leather clutch" loading="lazy">
+          <span class="reva-card-tag">Before / After</span>
         </div>
         <div class="reva-card-body">
-          <h3 class="reva-card-title">КЛАТЧ ИЗ КОЖИ ПИТОНА</h3>
-          <p class="reva-card-desc">Деликатная чистка, восстановление чешуи</p>
-          <span class="reva-card-meta">Срок: 14 дней</span>
-          <a href="#contact" class="reva-card-link">Обсудить проект <span>↗</span></a>
+          <h3 class="reva-card-title">PYTHON LEATHER CLUTCH</h3>
+          <p class="reva-card-desc">Delicate cleaning, scale restoration</p>
+          <span class="reva-card-meta">Timeline: 14 days</span>
+          <a href="#contact" class="reva-card-link">Discuss a project <span>↗</span></a>
         </div>
       </article>
 
     </div>
     <div class="hscroll-arrows">
-      <span class="hscroll-hint">Листайте →</span>
-      <button class="srv-arr" id="baPrev" aria-label="Назад">←</button>
-      <button class="srv-arr" id="baNext" aria-label="Вперёд">→</button>
+      <span class="hscroll-hint">Swipe →</span>
+      <button class="srv-arr" id="baPrev" aria-label="Previous">←</button>
+      <button class="srv-arr" id="baNext" aria-label="Next">→</button>
     </div>
   </div>
 
@@ -2573,77 +2573,77 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
     <div class="rev-grid">
       <div class="rev">
         <div class="rev-top">
-          <div class="rev-avatar">Е</div>
+          <div class="rev-avatar">E</div>
           <div class="rev-meta">
-            <div class="rev-name">Екатерина В.</div>
-            <div class="rev-item-tag">Реставрация сумки · кожа ягнёнка</div>
+            <div class="rev-name">Ekaterina V.</div>
+            <div class="rev-item-tag">Handbag restoration · lambskin</div>
           </div>
         </div>
         <div class="rev-stars">★★★★★</div>
-        <p class="rev-text">«Отдала сумку в очень плохом состоянии — даже не была уверена, что её можно спасти. Мастер сразу честно сказал что можно сделать, а что нет. Результат превзошёл ожидания. Вещь выглядит лучше, чем когда я её купила.»</p>
+        <p class="rev-text">“I brought in a handbag in terrible condition — I wasn’t even sure it could be saved. The artisan was honest about what was possible. The result exceeded my expectations. It looks better than when I bought it.”</p>
       </div>
       <div class="rev">
         <div class="rev-top">
-          <div class="rev-avatar">А</div>
+          <div class="rev-avatar">A</div>
           <div class="rev-meta">
-            <div class="rev-name">Анастасия М.</div>
-            <div class="rev-item-tag">Ремонт обуви · классические туфли</div>
+            <div class="rev-name">Anastasia M.</div>
+            <div class="rev-item-tag">Shoe repair · classic pumps</div>
           </div>
         </div>
         <div class="rev-stars">★★★★★</div>
-        <p class="rev-text">«Мне очень понравилась фотография каждого этапа работы — это снимает всю тревогу когда отдаёшь дорогую вещь. Туфли отдала со сколом на каблуке и потёртостями. Забрала как новые. Теперь хожу сюда с любой обувью.»</p>
+        <p class="rev-text">“I loved the photos at every stage — it takes the stress out of leaving a precious piece. My shoes had a chipped heel and scuffs. I got them back looking new. Now I bring every pair here.”</p>
       </div>
       <div class="rev">
         <div class="rev-top">
-          <div class="rev-avatar">О</div>
+          <div class="rev-avatar">O</div>
           <div class="rev-meta">
-            <div class="rev-name">Ольга Д.</div>
-            <div class="rev-item-tag">Чистка и реставрация · клатч питон</div>
+            <div class="rev-name">Olga D.</div>
+            <div class="rev-item-tag">Cleaning & restoration · python clutch</div>
           </div>
         </div>
         <div class="rev-stars">★★★★★</div>
-        <p class="rev-text">«Принесла клатч из питона — боялась, что с такой кожей сложно работать. Мастер спокойно объяснил процесс, провёл тест на незаметном месте. В итоге чешуя как новая, тон выровнялся. Очень аккуратно и внимательно.»</p>
+        <p class="rev-text">“I brought a python clutch — worried that skin would be hard to work with. The artisan calmly explained the process and tested a hidden area. The scales look renewed and the tone is even. Extremely careful and attentive.”</p>
       </div>
     </div>
   </div>
 
   <div class="portfolio-cta-foot fu">
-    <a href="#contact" class="portfolio-cta-btn">Записаться на диагностику <span>↗</span></a>
+    <a href="#contact" class="portfolio-cta-btn">Book a diagnosis <span>↗</span></a>
   </div>
 </section>
 
 <!-- =================== KNOW MORE MODAL =================== -->
 <div class="know-modal" id="knowModal" aria-hidden="true">
-  <button class="know-modal-close" onclick="closeKnowModal()" aria-label="Закрыть">✕</button>
+  <button class="know-modal-close" onclick="closeKnowModal()" aria-label="Close">✕</button>
   <div class="know-modal-inner">
     <div class="know-modal-head">
-      <h2>Всё, что важно знать</h2>
-      <p>Материалы, уход, процесс работы и гарантии</p>
+      <h2>Everything you need to know</h2>
+      <p>Materials, care, process, and guarantees</p>
     </div>
 
     <div class="info-cards">
 
-    <!-- 1. Материалы -->
+    <!-- 1. Materials -->
     <div class="ic" id="ic1">
       <div class="ic-head">
         <div class="ic-num">01</div>
-        <div class="ic-title">С ЧЕМ РАБОТАЕМ</div>
-        <p class="ic-teaser">Все виды натуральной кожи — от телячьей до крокодила. Тест на незаметном участке — наш стандарт.</p>
+        <div class="ic-title">WHAT WE WORK WITH</div>
+        <p class="ic-teaser">All types of natural leather — from calfskin to crocodile. A hidden-area test is our standard.</p>
       </div>
       <button class="ic-toggle" onclick="toggleCard('ic1')">
-        Подробнее <span class="ic-toggle-arrow">›</span>
+        Details <span class="ic-toggle-arrow">›</span>
       </button>
       <div class="ic-body">
         <div class="ic-body-inner">
           <ul class="ic-list">
-            <li>Гладкая кожа — телячья, коровья</li>
-            <li>Нубук и замша — деликатные методы</li>
-            <li>Зернистая — тиснёная, флотер, пулл-ап</li>
-            <li>Крокодил, питон, страус, ската</li>
-            <li>Состаренная кожа с патиной</li>
-            <li>Лакированная кожа</li>
+            <li>Smooth leather — calf, cowhide</li>
+            <li>Nubuck and suede — delicate methods</li>
+            <li>Grained — embossed, floater, pull-up</li>
+            <li>Crocodile, python, ostrich, stingray</li>
+            <li>Aged leather with patina</li>
+            <li>Patent leather</li>
           </ul>
-          <p style="margin-top:16px;">Перед работой мастер проводит тест на незаметном участке — это обязательный шаг для каждого изделия.</p>
+          <p style="margin-top:16px;">Before work begins, the artisan tests an inconspicuous area — a required step for every piece.</p>
           <div class="ic-brands">
             <span class="ic-brand">Saphir Médaille d'Or</span>
             <span class="ic-brand">Fenice</span>
@@ -2653,25 +2653,25 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
       </div>
     </div>
 
-    <!-- 2. Уход дома -->
+    <!-- 2. Home care -->
     <div class="ic" id="ic2">
       <div class="ic-head">
         <div class="ic-num">02</div>
-        <div class="ic-title">УХОД ДОМА</div>
-        <p class="ic-teaser">Забота продолжается дома. Те же средства, которыми пользуемся мы сами — можно купить в мастерской.</p>
+        <div class="ic-title">HOME CARE</div>
+        <p class="ic-teaser">Care continues at home. The same products we use ourselves — available in the atelier.</p>
       </div>
       <button class="ic-toggle" onclick="toggleCard('ic2')">
-        Подробнее <span class="ic-toggle-arrow">›</span>
+        Details <span class="ic-toggle-arrow">›</span>
       </button>
       <div class="ic-body">
         <div class="ic-body-inner">
           <ul class="ic-list">
-            <li>Кремы и бальзамы — питание и эластичность</li>
-            <li>Пропитки — водоотталкивающая защита</li>
-            <li>Очистители — бережное удаление загрязнений</li>
-            <li>Полироли — восстановление блеска</li>
-            <li>Средства для замши и нубука</li>
-            <li>Щётки и аксессуары для ухода</li>
+            <li>Creams and balms — nourishment and elasticity</li>
+            <li>Waterproofing treatments</li>
+            <li>Cleaners — gentle dirt removal</li>
+            <li>Polishes — restoring shine</li>
+            <li>Products for suede and nubuck</li>
+            <li>Brushes and care accessories</li>
           </ul>
           <div class="ic-brands">
             <span class="ic-brand">Saphir</span>
@@ -2682,55 +2682,55 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
       </div>
     </div>
 
-    <!-- 3. Средства в продаже -->
+    <!-- 3. Products for sale -->
     <div class="ic" id="ic3">
       <div class="ic-head">
         <div class="ic-num">03</div>
-        <div class="ic-title">ПРОДУКЦИЯ</div>
-        <p class="ic-teaser">В мастерской продаются профессиональные средства по уходу. Помогаем подобрать под ваш тип кожи.</p>
+        <div class="ic-title">PRODUCTS</div>
+        <p class="ic-teaser">The atelier sells professional care products. We help you choose for your leather type.</p>
       </div>
       <button class="ic-toggle" onclick="toggleCard('ic3')">
-        Подробнее <span class="ic-toggle-arrow">›</span>
+        Details <span class="ic-toggle-arrow">›</span>
       </button>
       <div class="ic-body">
         <div class="ic-body-inner">
           <ul class="ic-list">
-            <li>Кремы, бальзамы, полироли</li>
-            <li>Пропитки для гладкой кожи и замши</li>
-            <li>Редкие средства для экзотических кож</li>
-            <li>Профессиональные щётки Kent, Helma</li>
-            <li>Saphir Renomat и другие очистители</li>
+            <li>Creams, balms, polishes</li>
+            <li>Treatments for smooth leather and suede</li>
+            <li>Specialized products for exotic skins</li>
+            <li>Professional Kent and Helma brushes</li>
+            <li>Saphir Renomat and other cleaners</li>
           </ul>
-          <p style="margin-top:14px;">Подбираем средство под ваш конкретный тип изделия — не продаём наугад.</p>
+          <p style="margin-top:14px;">We match products to your specific piece — never guesswork.</p>
           <a href="#contact" class="ic-cta" onclick="closeKnowModal()">
-            Узнать о наличии <span class="ic-cta-arrow">→</span>
+            Check availability <span class="ic-cta-arrow">→</span>
           </a>
         </div>
       </div>
     </div>
 
-    <!-- 4. Экзотика и оценка -->
+    <!-- 4. Exotics & assessment -->
     <div class="ic" id="ic4">
       <div class="ic-head">
         <div class="ic-num">04</div>
-        <div class="ic-title">ЭКЗОТИКА И ОЦЕНКА</div>
-        <p class="ic-teaser">Крокодил, питон, страус. Бесплатная оценка по фото. Гарантия на работу — 6 месяцев.</p>
+        <div class="ic-title">EXOTICS & ASSESSMENT</div>
+        <p class="ic-teaser">Crocodile, python, ostrich. Free assessment from photos. 6-month work guarantee.</p>
       </div>
       <button class="ic-toggle" onclick="toggleCard('ic4')">
-        Подробнее <span class="ic-toggle-arrow">›</span>
+        Details <span class="ic-toggle-arrow">›</span>
       </button>
       <div class="ic-body">
         <div class="ic-body-inner">
           <ul class="ic-list">
-            <li>Бесплатная предварительная оценка по фото</li>
-            <li>Мастер высшей категории</li>
-            <li>Специализированные красители и составы</li>
-            <li>Тест на незаметном участке — обязательно</li>
-            <li>Полный фотоотчёт по этапам</li>
+            <li>Free preliminary assessment from photos</li>
+            <li>Master artisan</li>
+            <li>Specialized dyes and compounds</li>
+            <li>Hidden-area test — always</li>
+            <li>Full photo report by stage</li>
           </ul>
-          <div class="ic-guarantee">Гарантия на все работы — 6 месяцев</div>
+          <div class="ic-guarantee">6-month guarantee on all work</div>
           <a href="#contact" class="ic-cta" onclick="closeKnowModal()">
-            Запросить оценку <span class="ic-cta-arrow">→</span>
+            Request an assessment <span class="ic-cta-arrow">→</span>
           </a>
         </div>
       </div>
@@ -2742,28 +2742,28 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
       <div class="proc-compact-grid">
         <div class="proc">
           <div class="proc-circle"><div class="proc-n">i</div></div>
-          <div class="proc-title">ЗАЯВКА</div>
-          <p class="proc-text">Присылаете фото в мессенджер. Оцениваем состояние и отвечаем в течение часа — бесплатно.</p>
+          <div class="proc-title">REQUEST</div>
+          <p class="proc-text">Send photos via messenger. We assess the condition and reply within an hour — free of charge.</p>
         </div>
         <div class="proc">
           <div class="proc-circle"><div class="proc-n">ii</div></div>
-          <div class="proc-title">ОСМОТР</div>
-          <p class="proc-text">Привозите или отправляете изделие. Мастер осматривает вживую и согласовывает объём и стоимость.</p>
+          <div class="proc-title">INSPECTION</div>
+          <p class="proc-text">Bring or ship the piece. The artisan inspects it in person and agrees scope and pricing.</p>
         </div>
         <div class="proc">
           <div class="proc-circle"><div class="proc-n">iii</div></div>
-          <div class="proc-title">РАБОТА</div>
-          <p class="proc-text">Начинаем только после вашего согласия. Фотографируем каждый этап и присылаем отчёт.</p>
+          <div class="proc-title">WORK</div>
+          <p class="proc-text">We start only with your approval. We photograph every stage and send a report.</p>
         </div>
         <div class="proc">
           <div class="proc-circle"><div class="proc-n">iv</div></div>
-          <div class="proc-title">КОНТРОЛЬ</div>
-          <p class="proc-text">Финальная проверка качества. Показываем результат. Доработки входят в стоимость.</p>
+          <div class="proc-title">QUALITY CHECK</div>
+          <p class="proc-text">Final quality check. We show the result. Adjustments are included.</p>
         </div>
         <div class="proc">
           <div class="proc-circle"><div class="proc-n">v</div></div>
-          <div class="proc-title">ВЫДАЧА</div>
-          <p class="proc-text">Забираете сами или получаете курьером. Рассказываем как ухаживать, чтобы дольше радовало.</p>
+          <div class="proc-title">HANDOVER</div>
+          <p class="proc-text">Pickup or courier delivery. We explain how to care for it so it lasts.</p>
         </div>
       </div>
     </div>
@@ -2774,41 +2774,41 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
 
 <!-- =================== PRICING MODAL =================== -->
 <div class="know-modal" id="pricingModal" aria-hidden="true">
-  <button class="know-modal-close" onclick="closePricingModal()" aria-label="Закрыть">✕</button>
+  <button class="know-modal-close" onclick="closePricingModal()" aria-label="Close">✕</button>
   <div class="know-modal-inner">
     <div class="know-modal-head">
-      <h2>Ориентировочные цены</h2>
-      <p>Точная стоимость — после осмотра. Подробные цены по направлениям — в карточках услуг.</p>
+      <h2>Guide prices</h2>
+      <p>Exact pricing follows inspection. See service cards for category ranges.</p>
     </div>
     <div class="price-modal-grid">
       <article class="reva-card reva-card--price">
         <div class="reva-card-body">
-          <span class="reva-card-meta">Базовый уход</span>
-          <h3 class="reva-card-title">ЧИСТКА И УХОД</h3>
-          <p class="reva-card-desc">Профессиональная чистка, кондиционирование, косметические работы</p>
+          <span class="reva-card-meta">Essential care</span>
+          <h3 class="reva-card-title">CLEANING & CARE</h3>
+          <p class="reva-card-desc">Professional cleaning, conditioning, cosmetic work</p>
           <div class="reva-card-price">1 500 ₽</div>
-          <div class="reva-card-per">за изделие · 1–3 дня</div>
-          <a href="#contact" class="reva-card-link" onclick="closePricingModal()">Записаться <span>↗</span></a>
+          <div class="reva-card-per">per piece · 1–3 days</div>
+          <a href="#contact" class="reva-card-link" onclick="closePricingModal()">Book now <span>↗</span></a>
         </div>
       </article>
       <article class="reva-card reva-card--price feat">
         <div class="reva-card-body">
-          <span class="reva-card-meta">✦ Наиболее востребовано</span>
-          <h3 class="reva-card-title">РЕСТАВРАЦИЯ</h3>
-          <p class="reva-card-desc">Полный цикл — от диагностики до финального покрытия и фотоотчёта</p>
+          <span class="reva-card-meta">✦ Most requested</span>
+          <h3 class="reva-card-title">RESTORATION</h3>
+          <p class="reva-card-desc">Full cycle — from diagnosis to final finish and photo report</p>
           <div class="reva-card-price">4 500 ₽</div>
-          <div class="reva-card-per">за изделие · 5–14 дней</div>
-          <a href="#contact" class="reva-card-link" onclick="closePricingModal()">Заказать <span>↗</span></a>
+          <div class="reva-card-per">per piece · 5–14 days</div>
+          <a href="#contact" class="reva-card-link" onclick="closePricingModal()">Order <span>↗</span></a>
         </div>
       </article>
       <article class="reva-card reva-card--price">
         <div class="reva-card-body">
-          <span class="reva-card-meta">Редкие изделия</span>
-          <h3 class="reva-card-title">ЭКЗОТИЧЕСКАЯ КОЖА</h3>
-          <p class="reva-card-desc">Крокодил, питон, страус — оценка бесплатно, гарантия 6 месяцев</p>
-          <div class="reva-card-price">индивид.</div>
-          <div class="reva-card-per">оценка бесплатно</div>
-          <a href="#contact" class="reva-card-link" onclick="closePricingModal()">Запросить оценку <span>↗</span></a>
+          <span class="reva-card-meta">Rare pieces</span>
+          <h3 class="reva-card-title">EXOTIC LEATHER</h3>
+          <p class="reva-card-desc">Crocodile, python, ostrich — free assessment, 6-month guarantee</p>
+          <div class="reva-card-price">custom</div>
+          <div class="reva-card-per">assessment free</div>
+          <a href="#contact" class="reva-card-link" onclick="closePricingModal()">Request assessment <span>↗</span></a>
         </div>
       </article>
     </div>
@@ -2817,10 +2817,10 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
 
 <!-- =================== LEGAL MODAL =================== -->
 <div class="know-modal legal-modal" id="legalModal" aria-hidden="true">
-  <button class="know-modal-close" onclick="closeLegalModal()" aria-label="Закрыть">✕</button>
+  <button class="know-modal-close" onclick="closeLegalModal()" aria-label="Close">✕</button>
   <div class="know-modal-inner">
     <div class="know-modal-head">
-      <h2 id="legalModalTitle">Документ</h2>
+      <h2 id="legalModalTitle">Document</h2>
     </div>
     <div class="legal-modal-body" id="legalModalBody"></div>
   </div>
@@ -2829,14 +2829,14 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
 <!-- =================== LEAD POPUP =================== -->
 <div class="lead-popup" id="leadPopup" aria-hidden="true">
   <div class="lead-popup-card">
-    <button class="lead-popup-close" onclick="closeLeadPopup()" aria-label="Закрыть">✕</button>
+    <button class="lead-popup-close" onclick="closeLeadPopup()" aria-label="Close">✕</button>
     <span class="lead-popup-tag">
       <img src="logo/patina-seal-year-below-light.png?v=5" alt="" class="patina-seal patina-seal--popup">
       <span class="lead-popup-tag-text">PATINA atelier</span>
     </span>
-    <h3>Запись на диагностику вашей вещи</h3>
-    <p>Отправьте фото изделия — оценим состояние бесплатно и ответим в течение часа. Без обязательств.</p>
-    <a href="#contact" class="about-btn" onclick="closeLeadPopup()">Записаться</a>
+    <h3>Book a diagnosis for your piece</h3>
+    <p>Send a photo — we assess free of charge and reply within an hour. No obligation.</p>
+    <a href="#contact" class="about-btn" onclick="closeLeadPopup()">Book now</a>
   </div>
 </div>
 
@@ -2848,13 +2848,13 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
   </div>
   <div class="contact-inner">
     <div class="contact-l fu">
-      <span class="sec-tag">Связаться с нами</span>
+      <span class="sec-tag">Get in touch</span>
       <div class="c-rows">
       <div class="cr">
         <div class="cr-box">📍</div>
         <div>
-          <div class="cr-label">Мастерская</div>
-          <div class="cr-val">Санкт-Петербург<br><span style="font-size:12px;color:var(--t2);font-style:italic">Точный адрес — по записи</span></div>
+          <div class="cr-label">Atelier</div>
+          <div class="cr-val">St. Petersburg<br><span style="font-size:12px;color:var(--t2);font-style:italic">Exact address shared when booking</span></div>
         </div>
       </div>
       <div class="cr">
@@ -2874,35 +2874,35 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
       <div class="cr">
         <div class="cr-box">🕐</div>
         <div>
-          <div class="cr-label">Часы работы</div>
-          <div class="cr-val" style="font-style:italic">Пн–Пт: 10:00–19:00 · Сб: 11:00–17:00</div>
+          <div class="cr-label">Hours</div>
+          <div class="cr-val" style="font-style:italic">Mon–Fri: 10:00–19:00 · Sat: 11:00–17:00</div>
         </div>
       </div>
       </div>
     </div>
     <div class="contact-form fu">
-      <div class="cf-title">БЕСПЛАТНАЯ ОЦЕНКА</div>
-      <div class="cf-sub">Отправьте фото вещи — ответим в течение часа</div>
+      <div class="cf-title">FREE ASSESSMENT</div>
+      <div class="cf-sub">Send a photo — we reply within an hour</div>
       <div class="ff-row">
-        <div class="ff"><label>Имя</label><input type="text" placeholder="Анна"></div>
-        <div class="ff"><label>Telegram или телефон</label><input type="text" placeholder="@username или +7..."></div>
+        <div class="ff"><label>Name</label><input type="text" placeholder="Anna"></div>
+        <div class="ff"><label>Telegram or phone</label><input type="text" placeholder="@username or +7..."></div>
       </div>
       <div class="ff">
-        <label>Тип изделия</label>
+        <label>Item type</label>
         <select>
-          <option>Сумка</option>
-          <option>Обувь</option>
-          <option>Клатч / кошелёк</option>
-          <option>Ремень / аксессуар</option>
-          <option>Изделие из экзотической кожи</option>
-          <option>Другое</option>
+          <option>Handbag</option>
+          <option>Shoes</option>
+          <option>Clutch / wallet</option>
+          <option>Belt / accessory</option>
+          <option>Exotic leather piece</option>
+          <option>Other</option>
         </select>
       </div>
       <div class="ff">
-        <label>Опишите что нужно сделать</label>
-        <textarea placeholder="Расскажите о состоянии вещи и желаемом результате..."></textarea>
+        <label>Describe what you need</label>
+        <textarea placeholder="Tell us about the condition and the result you want..."></textarea>
       </div>
-      <button class="sub-btn" id="subBtn">Отправить заявку</button>
+      <button class="sub-btn" id="subBtn">Send request</button>
     </div>
   </div>
 </section>
@@ -2916,42 +2916,42 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
       <img src="logo/patina-seal-year-below-light.png?v=5" alt="PATINA atelier" class="patina-seal patina-seal--footer">
       <div class="fl-text">
         <div class="fl-name">atelier</div>
-        <div class="ft-sub">Мастерская реставрации кожи · Санкт-Петербург · с 1980</div>
+        <div class="ft-sub">Leather restoration atelier · St. Petersburg · since 1980</div>
       </div>
     </div>
-    <p class="fd">Бережно возвращаем жизнь вещам, которые вам дороги.</p>
+    <p class="fd">We carefully bring cherished pieces back to life.</p>
   </div>
   <div>
-    <h4>Услуги</h4>
+    <h4>Services</h4>
     <ul class="fl-list">
-      <li><a href="#services">Реставрация сумок</a></li>
-      <li><a href="#services">Ремонт обуви</a></li>
-      <li><a href="#services">Покраска кожи</a></li>
-      <li><a href="#services">Экзотическая кожа</a></li>
-      <li><a href="#care">Уходовые средства</a></li>
+      <li><a href="#services">Handbag restoration</a></li>
+      <li><a href="#services">Shoe repair</a></li>
+      <li><a href="#services">Leather dyeing</a></li>
+      <li><a href="#services">Exotic leather</a></li>
+      <li><a href="#care">Care products</a></li>
     </ul>
   </div>
   <div>
-    <h4>Мастерская</h4>
+    <h4>Atelier</h4>
     <ul class="fl-list">
-      <li><a href="#about">О мастерской</a></li>
-      <li><a href="#portfolio" onclick="openPortfolio();return false;">Работы до/после</a></li>
-      <li><a href="#know" onclick="openKnowModal();return false;">Процесс</a></li>
-      <li><a href="#reviews">Отзывы</a></li>
-      <li><a href="#pricing" onclick="openPricingModal();return false;">Стоимость</a></li>
+      <li><a href="#about">About the atelier</a></li>
+      <li><a href="#portfolio" onclick="openPortfolio();return false;">Before / after work</a></li>
+      <li><a href="#know" onclick="openKnowModal();return false;">Process</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#pricing" onclick="openPricingModal();return false;">Pricing</a></li>
     </ul>
   </div>
   <div>
-    <h4>Контакты</h4>
+    <h4>Contact</h4>
     <ul class="fl-list">
       <li><a href="#">+7 (812) 000-00-00</a></li>
       <li><a href="#">Telegram</a></li>
       <li><a href="#">Instagram</a></li>
-      <li><a href="#">Санкт-Петербург</a></li>
+      <li><a href="#">St. Petersburg</a></li>
     </ul>
   </div>
   <div class="fb">
-    <div class="fc">© 2025 PATINA atelier · Мастерская реставрации кожи · Санкт-Петербург</div>
+    <div class="fc">© 2025 PATINA atelier · Leather restoration atelier · St. Petersburg</div>
     <div class="fsoc">
       <a href="#" class="fs">TG</a>
       <a href="#" class="fs">IG</a>
@@ -2959,9 +2959,9 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
     </div>
   </div>
   <div class="fl-legal">
-    <a href="#" onclick="openLegalModal('privacy');return false;">Политика конфиденциальности</a>
-    <a href="#" onclick="openLegalModal('delivery');return false;">Доставка и оплата</a>
-    <a href="#" onclick="openLegalModal('offer');return false;">Публичная оферта</a>
+    <a href="#" onclick="openLegalModal('privacy');return false;">Privacy policy</a>
+    <a href="#" onclick="openLegalModal('delivery');return false;">Delivery & payment</a>
+    <a href="#" onclick="openLegalModal('offer');return false;">Public offer</a>
   </div>
 </footer>
 
@@ -3094,10 +3094,10 @@ if(heroVideo){
 
   /*
     Mesh map in dior_handbag.glb:
-    - metal   → фурнитура / застёжка
-    - plastic → ремень / ручка
-    - stitches→ строчки
-    - body    → корпус сумки
+    - metal   → hardware / clasp
+    - plastic → strap / handle
+    - stitches→ stitching
+    - body    → bag body
     Staggered slow-mo fly-apart on scroll.
   */
   const EXPLODE={
@@ -3644,9 +3644,9 @@ function toggleCard(id){
   const card = document.getElementById(id);
   if(!card) return;
   const isOpen = card.classList.contains('open');
-  // закрыть все
+  // close all
   document.querySelectorAll('.ic').forEach(c => c.classList.remove('open'));
-  // открыть выбранную (если была закрыта)
+  // open selected (if it was closed)
   if(!isOpen) card.classList.add('open');
 }
 
@@ -3692,16 +3692,16 @@ function openPortfolio(){
 }
 const LEGAL_TEXT={
   privacy:{
-    title:'Политика конфиденциальности',
-    html:'<p>Настоящая политика определяет порядок обработки и защиты персональных данных клиентов PATINA atelier.</p><h3>Какие данные мы собираем</h3><p>Имя, контактные данные (телефон, мессенджер), описание изделия и фотографии, которые вы добровольно предоставляете при обращении.</p><h3>Как мы используем данные</h3><p>Исключительно для связи с вами, оценки изделия и выполнения заказа. Мы не передаём данные третьим лицам без вашего согласия.</p><h3>Хранение</h3><p>Данные хранятся в течение срока, необходимого для оказания услуг и исполнения требований законодательства.</p>'
+    title:'Privacy policy',
+    html:'<p>This policy describes how PATINA atelier processes and protects clients\' personal data.</p><h3>What we collect</h3><p>Name, contact details (phone, messenger), item description, and photos you voluntarily provide when reaching out.</p><h3>How we use data</h3><p>Solely to contact you, assess the piece, and fulfill the order. We do not share data with third parties without your consent.</p><h3>Storage</h3><p>Data is kept for as long as needed to provide services and meet legal requirements.</p>'
   },
   delivery:{
-    title:'Доставка и оплата',
-    html:'<h3>Приём изделий</h3><p>Вы можете привезти вещь в мастерскую по предварительной записи или отправить курьерской службой. Точный адрес сообщаем при записи.</p><h3>Возврат готовых работ</h3><p>Самовывоз из мастерской или доставка курьером по согласованию.</p><h3>Оплата</h3><p>Оплата производится после согласования стоимости и объёма работ. Возможна предоплата при заказе сложных реставрационных работ.</p>'
+    title:'Delivery & payment',
+    html:'<h3>Receiving items</h3><p>You may bring a piece to the atelier by appointment or send it by courier. The exact address is shared when booking.</p><h3>Returning finished work</h3><p>Pickup from the atelier or courier delivery by arrangement.</p><h3>Payment</h3><p>Payment is made after scope and cost are agreed. A deposit may be required for complex restoration work.</p>'
   },
   offer:{
-    title:'Публичная оферта',
-    html:'<p>Настоящий документ является публичной офертой PATINA atelier на оказание услуг по реставрации и уходу за изделиями из кожи.</p><h3>Предмет договора</h3><p>Исполнитель обязуется выполнить работы по восстановлению изделия, Заказчик обязуется оплатить согласованную стоимость.</p><h3>Порядок заключения</h3><p>Договор считается заключённым с момента согласования стоимости и передачи изделия в мастерскую.</p><h3>Гарантия</h3><p>На выполненные работы предоставляется гарантия 6 месяцев при соблюдении рекомендаций по уходу.</p>'
+    title:'Public offer',
+    html:'<p>This document is a public offer by PATINA atelier for leather restoration and care services.</p><h3>Subject</h3><p>The contractor undertakes restoration work; the client undertakes to pay the agreed amount.</p><h3>Formation</h3><p>The agreement is formed when cost is agreed and the piece is accepted by the atelier.</p><h3>Guarantee</h3><p>Completed work carries a 6-month guarantee when care recommendations are followed.</p>'
   }
 };
 function openLegalModal(type){
@@ -3925,9 +3925,9 @@ document.addEventListener('keydown',e=>{
 });
 const subBtn=document.getElementById('subBtn');
 if(subBtn) subBtn.addEventListener('click',function(){
-  this.textContent='✓ Заявка отправлена — ответим в течение часа';
+  this.textContent='✓ Request sent — we will reply within an hour';
   this.style.background='#6a4a28';
-  setTimeout(()=>{this.textContent='Отправить заявку';this.style.background='';},3500);
+  setTimeout(()=>{this.textContent='Send request';this.style.background='';},3500);
 });
 </script>
 </body>
