@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PATINA — Wireframes structure</title>
+  <style>
+    :root{--bg:#f3f1ee;--ink:#1a1a1a;--line:#bbb;--box:#d8d5d0;--soft:#fff}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4}
+    .top{padding:20px;border-bottom:1px solid var(--line);background:var(--soft);position:sticky;top:0;z-index:2}
+    .top h1{margin:0 0 6px;font-size:20px;font-weight:600}
+    .top p{margin:0;font-size:13px;color:#555}
+    .top a{color:#333}
+    .board{padding:24px;display:grid;gap:28px}
+    .frame{
+      background:var(--soft);
+      border:1px solid var(--ink);
+      width:min(100%,720px);
+      margin:0 auto;
+      min-height:420px;
+      position:relative;
+    }
+    .frame.mobile{width:min(100%,320px)}
+    .fname{
+      font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+      padding:8px 10px;border-bottom:1px solid var(--line);background:#eceae6;
+    }
+    .canvas{padding:16px;display:grid;gap:10px}
+    .box{background:var(--box);border:1px dashed #777;padding:10px;font-size:12px;text-align:center}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .nav{display:flex;justify-content:space-between;gap:8px;align-items:center}
+    .nav .links{display:flex;gap:6px;flex-wrap:wrap;font-size:10px;color:#444}
+    .btn{display:inline-block;border:1px solid var(--ink);padding:6px 10px;font-size:11px;background:#cfcfcf}
+    .btn.ghost{background:transparent}
+    .hero{min-height:280px;display:grid;align-content:end;gap:8px;background:#c2bfba;padding:16px;text-align:left}
+    .big{font-size:28px;font-weight:600;letter-spacing:.12em}
+    .muted{color:#555;font-size:11px}
+    .center{min-height:300px;display:grid;place-items:center}
+    .bag{width:120px;height:140px;background:#bdbab4;border:1px solid #777;display:grid;place-items:center}
+    .explode{position:relative;min-height:320px}
+    .part{position:absolute;background:#b7b3ac;border:1px solid #666;padding:8px;font-size:10px}
+    .part.m{right:8px;top:30%}
+    .part.p{left:8px;top:18%}
+    .part.s{right:18%;bottom:18%}
+    .part.b{left:35%;bottom:10%}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .card .img{height:70px;background:#bdbab4;margin-bottom:6px}
+    .form .box{text-align:left}
+    .section-title{max-width:720px;margin:0 auto;font-size:13px;font-weight:600;padding:0 4px 6px}
+    .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+    @media(max-width:800px){.cols{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <h1>PATINA — wireframe structure</h1>
+    <p>Серые каркасы для сверки при работе в Figma · полная инструкция: <a href="FIGMA_STRUCTURE.md">FIGMA_STRUCTURE.md</a></p>
+  </div>
+
+  <div class="board">
+    <div>
+      <div class="section-title">D / 00 Splash</div>
+      <div class="frame">
+        <div class="fname">D / 00 Splash · 1440</div>
+        <div class="canvas center"><div class="box" style="width:100px;height:100px;border-radius:50%">[LOGO SEAL]</div></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">D / 01 Nav</div>
+      <div class="frame" style="min-height:auto">
+        <div class="fname">D / 01 Nav</div>
+        <div class="canvas">
+          <div class="nav">
+            <strong style="font-size:12px">PATINA atelier</strong>
+            <div class="links"><span>Услуги</span><span>Работы</span><span>Процесс</span><span>Стоимость</span><span>Заказ</span></div>
+            <span class="btn">Оставить заявку</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">D / 02 Hero — Variant A</div>
+      <div class="frame">
+        <div class="fname">D / 02 Hero — Variant A · [VIDEO]</div>
+        <div class="canvas">
+          <div class="hero">
+            <div class="muted">Ручная работа — С 1980 года</div>
+            <div>Бережно восстанавливаем сумки, обувь<br>и аксессуары.<br>С вниманием к деталям и истории.</div>
+            <div>
+              <span class="btn">Оставить заявку</span>
+              <span class="btn ghost">Смотреть услуги</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">D / 04–05 About</div>
+      <div class="frame">
+        <div class="fname">D / 04 About — Text + Showcase</div>
+        <div class="canvas">
+          <div class="muted">О мастерской</div>
+          <div style="font-size:22px;font-weight:600">Где вещь<br>возвращается к себе</div>
+          <div class="muted">В PATINA ATELIER</div>
+          <div class="box" style="text-align:left">[Текст о мастерской]</div>
+          <div class="box" style="text-align:left">[Цитата]</div>
+          <span class="btn">Узнать больше</span>
+          <div class="row" style="margin-top:8px">
+            <div class="box" style="height:90px">[PHOTO 1]</div>
+            <div class="box" style="height:90px">[PHOTO 2]</div>
+          </div>
+          <div class="muted">без блока статистики</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <div class="section-title">D / 06 3D Assembled</div>
+        <div class="frame">
+          <div class="fname">D / 06 3D Bag — Assembled</div>
+          <div class="canvas center">
+            <div class="bag">[3D BAG]<br><span class="muted">idle spin</span></div>
+            <div class="muted" style="margin-top:10px">scroll ↓ explode</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-title">D / 07 3D Exploded</div>
+        <div class="frame">
+          <div class="fname">D / 07 3D Bag — Exploded</div>
+          <div class="canvas explode">
+            <div class="part p">← plastic</div>
+            <div class="part m">metal →</div>
+            <div class="part s">stitches</div>
+            <div class="part b">body ↓</div>
+            <div class="muted" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)">parts leave frame</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">D / 08 Services</div>
+      <div class="frame">
+        <div class="fname">D / 08 Services — Cards</div>
+        <div class="canvas">
+          <div class="cards">
+            <div class="card box"><div class="img"></div>Услуга 1<br>meta · link</div>
+            <div class="card box"><div class="img"></div>Услуга 2<br>meta · link</div>
+            <div class="card box"><div class="img"></div>Услуга 3<br>meta · link</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">D / 10 Contact</div>
+      <div class="frame">
+        <div class="fname">D / 10 Contact — Form</div>
+        <div class="canvas form">
+          <div style="font-size:18px;font-weight:600">Заявка</div>
+          <div class="box">[Имя]</div>
+          <div class="box">[Телефон / мессенджер]</div>
+          <div class="box">[Тип изделия]</div>
+          <div class="box" style="height:64px">[Сообщение]</div>
+          <span class="btn">Отправить</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">D / 11 Footer</div>
+      <div class="frame" style="min-height:auto">
+        <div class="fname">D / 11 Footer</div>
+        <div class="canvas">
+          <div class="row">
+            <div class="box">PATINA / logo</div>
+            <div class="box">links · legal · social</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">M / 02 Hero + M / 08 Menu</div>
+      <div class="cols">
+        <div class="frame mobile">
+          <div class="fname">M / 02 Hero · 390</div>
+          <div class="canvas">
+            <div class="nav"><strong>PATINA</strong><span class="btn ghost">☰</span></div>
+            <div class="hero" style="min-height:360px">
+              <div class="muted">Ручная работа</div>
+              <div>Описание 3 строки</div>
+              <span class="btn">Оставить заявку</span>
+            </div>
+          </div>
+        </div>
+        <div class="frame mobile">
+          <div class="fname">M / 08 Menu open</div>
+          <div class="canvas" style="gap:14px">
+            <div style="text-align:right"><span class="btn ghost">✕</span></div>
+            <div class="box">Услуги</div>
+            <div class="box">Работы</div>
+            <div class="box">Процесс</div>
+            <div class="box">Стоимость</div>
+            <div class="box">Заказ</div>
+            <span class="btn">Оставить заявку</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

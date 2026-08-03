@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PATINA — пайплайн проекта</title>
+  <style>
+    :root{
+      --bg:#12100e;
+      --card:#1a1714;
+      --line:rgba(212,176,138,.18);
+      --text:#e8e0d4;
+      --muted:#9a9084;
+      --gold:#c9a06a;
+      --done:#6f9e7a;
+      --partial:#c9a06a;
+      --todo:#8a8076;
+      --progress:#7a9ec4;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Georgia,"Times New Roman",serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.55;
+      font-size:16px;
+    }
+    .wrap{max-width:880px;margin:0 auto;padding:32px 20px 80px}
+    h1{
+      font-size:clamp(28px,5vw,40px);
+      font-weight:500;
+      letter-spacing:.04em;
+      margin:0 0 8px;
+    }
+    .sub{color:var(--muted);margin:0 0 24px;font-family:system-ui,sans-serif;font-size:14px}
+    .sub a{color:var(--gold)}
+    .note{
+      border:1px solid var(--line);
+      background:var(--card);
+      padding:14px 16px;
+      margin-bottom:28px;
+      font-family:system-ui,sans-serif;
+      font-size:14px;
+    }
+    nav.toc{
+      display:flex;flex-wrap:wrap;gap:8px;
+      margin-bottom:36px;
+      font-family:system-ui,sans-serif;
+      font-size:12px;
+    }
+    nav.toc a{
+      color:var(--text);
+      text-decoration:none;
+      border:1px solid var(--line);
+      padding:6px 10px;
+      background:var(--card);
+    }
+    nav.toc a:hover{border-color:var(--gold);color:var(--gold)}
+    h2{
+      font-size:22px;
+      font-weight:500;
+      margin:40px 0 12px;
+      padding-top:8px;
+      border-top:1px solid var(--line);
+      letter-spacing:.03em;
+    }
+    h3{font-size:17px;margin:22px 0 8px;color:var(--gold);font-weight:500}
+    h4{font-size:15px;margin:16px 0 6px;font-family:system-ui,sans-serif;font-weight:600}
+    p,li{font-family:system-ui,sans-serif;font-size:14px;color:var(--text)}
+    ul{padding-left:18px;margin:8px 0}
+    li{margin:4px 0}
+    .muted{color:var(--muted)}
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-family:system-ui,sans-serif;
+      font-size:13px;
+      margin:12px 0 20px;
+    }
+    th,td{
+      border:1px solid var(--line);
+      padding:8px 10px;
+      text-align:left;
+      vertical-align:top;
+    }
+    th{background:var(--card);color:var(--gold);font-weight:600}
+    code,pre{
+      font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+      font-size:12px;
+    }
+    code{
+      background:rgba(255,255,255,.06);
+      padding:1px 5px;
+      color:#e8d5b8;
+    }
+    pre{
+      background:var(--card);
+      border:1px solid var(--line);
+      padding:14px;
+      overflow:auto;
+      color:#d8cfc2;
+    }
+    .badge{
+      display:inline-block;
+      font-family:system-ui,sans-serif;
+      font-size:11px;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      padding:2px 7px;
+      border:1px solid currentColor;
+    }
+    .badge.done{color:var(--done)}
+    .badge.partial{color:var(--partial)}
+    .badge.todo{color:var(--todo)}
+    .badge.progress{color:var(--progress)}
+    .stage{scroll-margin-top:16px}
+    .legend{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 20px;font-family:system-ui,sans-serif;font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>PATINA — пайплайн</h1>
+    <p class="sub">
+      Единый документ для клиента и команды ·
+      <a href="patina_v4_site.html">открыть сайт</a> ·
+      <a href="https://vicktoriiaa.github.io/patina-landing/" target="_blank" rel="noopener">GitHub Pages</a>
+    </p>
+
+    <div class="note">
+      <strong>Как работать:</strong> каждую новую задачу начинаем отсюда —
+      выбираем этап → согласуем → кладём артефакты в <code>design/...</code> → только потом код или следующий этап.
+    </div>
+
+    <div class="legend">
+      <span class="badge done">done</span> готово
+      <span class="badge partial">partial</span> есть в коде, нет отдельного артефакта
+      <span class="badge todo">todo</span> ещё не начато
+    </div>
+
+    <nav class="toc">
+      <a href="#overview">Обзор</a>
+      <a href="#s0">0 Бриф</a>
+      <a href="#s1">1 Moodboard</a>
+      <a href="#s2">2 Wireframes</a>
+      <a href="#s3">3 UI Kit</a>
+      <a href="#s4">4 Экраны</a>
+      <a href="#s5">5 Prototype</a>
+      <a href="#s6">6 Анимации</a>
+      <a href="#s7">7 Контент</a>
+      <a href="#s8">8 Разработка</a>
+      <a href="#s9">9 QA</a>
+      <a href="#s10">10 Публикация</a>
+      <a href="#s11">11 Передача</a>
+      <a href="#next">Дальше</a>
+    </nav>
+
+    <h2 id="overview" class="stage">Обзор этапов</h2>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Этап</th><th>Артефакт</th><th>Папка</th><th>Статус</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0</td><td>Бриф и цели</td><td>бриф, ЦА, KPI</td><td><code>design/00-brief/</code></td><td><span class="badge partial">partial</span></td></tr>
+        <tr><td>1</td><td>Moodboard</td><td>референсы, палитра</td><td><code>design/01-moodboard/</code></td><td><span class="badge partial">partial</span></td></tr>
+        <tr><td>2</td><td>Wireframes</td><td>каркас блоков</td><td><code>design/02-wireframes/</code></td><td><span class="badge progress">in progress</span></td></tr>
+        <tr><td>3</td><td>UI Kit</td><td>кнопки, поля, карточки, меню, лого…</td><td><code>design/03-ui-kit/</code></td><td><span class="badge partial">partial</span></td></tr>
+        <tr><td>4</td><td>Дизайн экранов</td><td>макеты секций</td><td><code>design/04-screens/</code></td><td><span class="badge partial">partial</span></td></tr>
+        <tr><td>5</td><td>Prototype</td><td>кликабельный прототип</td><td><code>design/05-prototype/</code></td><td><span class="badge partial">partial</span></td></tr>
+        <tr><td>6</td><td>Анимации</td><td>motion-спека</td><td><code>design/06-motion/</code></td><td><span class="badge partial">partial</span></td></tr>
+        <tr><td>7</td><td>Контент</td><td>тексты, фото, видео, 3D</td><td><code>design/07-content/</code></td><td><span class="badge partial">partial</span></td></tr>
+        <tr><td>8</td><td>Разработка</td><td>HTML/CSS/JS</td><td>корень репо</td><td><span class="badge done">done</span></td></tr>
+        <tr><td>9</td><td>QA и адаптив</td><td>чеклист</td><td><code>design/09-qa/</code></td><td><span class="badge todo">todo</span></td></tr>
+        <tr><td>10</td><td>Публикация</td><td>GitHub Pages</td><td>—</td><td><span class="badge done">done</span></td></tr>
+        <tr><td>11</td><td>Передача клиенту</td><td>доступы, инструкция</td><td><code>design/11-handoff/</code></td><td><span class="badge todo">todo</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="s0" class="stage">0. Бриф и цели</h2>
+    <p class="muted">Зачем: зафиксировать задачу до дизайна.</p>
+    <h3>Входы</h3>
+    <ul>
+      <li>Сфера, город, тон бренда</li>
+      <li>Цели сайта (заявка, доверие, портфолио)</li>
+      <li>Ограничения (срок, бюджет, нельзя трогать)</li>
+    </ul>
+    <h3>Выходы</h3>
+    <ul>
+      <li>brief.md — 1 страница</li>
+      <li>ЦА (1–3 персоны)</li>
+      <li>Главное действие (CTA)</li>
+      <li>Список обязательных блоков</li>
+    </ul>
+    <h3>Для PATINA сейчас</h3>
+    <ul>
+      <li>Мастерская реставрации кожи, СПб</li>
+      <li>Тон: премиум, спокойный, тёмный</li>
+      <li>CTA: заявка / контакт</li>
+      <li>Блоки: hero → о мастерской → 3D → услуги → (портфолио) → контакт</li>
+    </ul>
+
+    <h2 id="s1" class="stage">1. Moodboard</h2>
+    <p class="muted">Зачем: визуальное направление до детального UI.</p>
+    <ul>
+      <li>8–16 референсов</li>
+      <li>Палитра (фон, текст, акцент)</li>
+      <li>Настроение (3–5 слов)</li>
+      <li>Шрифтовые пары</li>
+      <li>«Не делаем» — анти-референсы</li>
+    </ul>
+    <table>
+      <thead><tr><th>Токен</th><th>Роль</th></tr></thead>
+      <tbody>
+        <tr><td>Фон</td><td>тёмный <code>--bg</code></td></tr>
+        <tr><td>Текст</td><td>кремовый / приглушённый</td></tr>
+        <tr><td>Акцент</td><td>золото / амбер</td></tr>
+        <tr><td>Шрифты</td><td>Cormorant + Montserrat</td></tr>
+        <tr><td>Настроение</td><td>тишина, кожа, свет мастерской</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="s2" class="stage">2. Wireframes</h2>
+    <p class="muted">Зачем: структура без визуального шума.</p>
+    <ul>
+      <li>Desktop + mobile каркас</li>
+      <li>Путь: вход → доверие → услуга → заявка</li>
+      <li>Приоритет блоков выше сгиба</li>
+      <li>Отметить scroll / sticky / 3D зоны</li>
+    </ul>
+    <p>Выход: Figma / PDF / PNG → <code>design/02-wireframes/</code></p>
+
+    <h2 id="s3" class="stage">3. UI Kit</h2>
+    <p class="muted">Зачем: единые компоненты, чтобы сайт не «плыл».</p>
+    <h4>Бренд</h4>
+    <ul><li>Лого / печать (light/dark), favicon, отступы</li></ul>
+    <h4>Типографика</h4>
+    <ul><li>H1–H3, lead, body, caption, quote</li></ul>
+    <h4>Кнопки / поля / формы</h4>
+    <ul>
+      <li>Primary, secondary, ghost, link-arrow + hover/disabled</li>
+      <li>Input, textarea, select, ошибки, форма заявки</li>
+    </ul>
+    <h4>Навигация / карточки / прочее</h4>
+    <ul>
+      <li>Desktop nav, mobile menu</li>
+      <li>Карточки услуг, отзывы, до/после</li>
+      <li>Иконки, модалки, курсор-стрелка</li>
+    </ul>
+    <p>Рекомендуемый следующий файл: <code>design/03-ui-kit/ui-kit.html</code></p>
+
+    <h2 id="s4" class="stage">4. Дизайн экранов</h2>
+    <table>
+      <thead><tr><th>Экран</th><th>Описание</th><th>Статус</th></tr></thead>
+      <tbody>
+        <tr><td>Splash</td><td>печать / вход</td><td><span class="badge partial">partial</span></td></tr>
+        <tr><td>Hero A/B</td><td>бренд + видео + текст</td><td><span class="badge partial">partial</span></td></tr>
+        <tr><td>О мастерской</td><td>текст, цитата, фото</td><td><span class="badge partial">partial</span></td></tr>
+        <tr><td>3D сумка</td><td>scroll explode</td><td><span class="badge partial">partial</span></td></tr>
+        <tr><td>Услуги</td><td>карточки</td><td><span class="badge partial">partial</span></td></tr>
+        <tr><td>Контакт</td><td>форма</td><td><span class="badge partial">partial</span></td></tr>
+        <tr><td>Футер / модалки</td><td>legal, lead</td><td><span class="badge partial">partial</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="s5" class="stage">5. Prototype</h2>
+    <ul>
+      <li>Якоря меню, форма, модалки, mobile menu</li>
+      <li>Сейчас основной прототип = <a href="https://vicktoriiaa.github.io/patina-landing/" style="color:var(--gold)">живой сайт</a></li>
+    </ul>
+
+    <h2 id="s6" class="stage">6. Анимации</h2>
+    <table>
+      <thead><tr><th>Сцена</th><th>Поведение</th><th>Статус</th></tr></thead>
+      <tbody>
+        <tr><td>Splash</td><td>печать → fade out</td><td><span class="badge partial">partial</span></td></tr>
+        <tr><td>Scroll stack</td><td>мягкая смена секций</td><td><span class="badge partial">partial</span></td></tr>
+        <tr><td>3D bag</td><td>spin; вниз — разлёт; вверх — сборка</td><td><span class="badge done">done</span></td></tr>
+        <tr><td>Cursor</td><td>золотая стрелка</td><td><span class="badge done">done</span></td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>Не ускорять 3D-разлёт без согласования</li>
+      <li>Не возвращать scroll-driven spin</li>
+      <li>Учитывать <code>prefers-reduced-motion</code></li>
+    </ul>
+
+    <h2 id="s7" class="stage">7. Контент</h2>
+    <ul>
+      <li>Тексты, фото, видео hero, GLB, лого, legal</li>
+    </ul>
+
+    <h2 id="s8" class="stage">8. Разработка</h2>
+    <ul>
+      <li>Основной файл: <code>patina_v4_site.html</code></li>
+      <li>Локально: <code>three.min.js</code>, <code>gsap.min.js</code>, <code>ScrollTrigger.min.js</code></li>
+      <li>Публикация только по запросу («запушь»)</li>
+    </ul>
+
+    <h2 id="s9" class="stage">9. QA</h2>
+    <ul>
+      <li>Desktop Chrome / Safari</li>
+      <li>iPhone / Android</li>
+      <li>3D грузится, разлёт/сборка ок</li>
+      <li>Форма и модалки, нет горизонтального скролла</li>
+    </ul>
+
+    <h2 id="s10" class="stage">10. Публикация</h2>
+    <ul>
+      <li>Репо: <a href="https://github.com/Vicktoriiaa/patina-landing" style="color:var(--gold)">Vicktoriiaa/patina-landing</a></li>
+      <li>Pages: <a href="https://vicktoriiaa.github.io/patina-landing/" style="color:var(--gold)">vicktoriiaa.github.io/patina-landing</a></li>
+    </ul>
+
+    <h2 id="s11" class="stage">11. Передача клиенту</h2>
+    <ul>
+      <li>Ссылка на сайт, доступы, что можно менять самой / только через разработку</li>
+    </ul>
+
+    <h2 id="next" class="stage">Следующий шаг</h2>
+    <ol style="font-family:system-ui,sans-serif;font-size:14px;padding-left:18px">
+      <li>Собрать UI Kit (<code>design/03-ui-kit/ui-kit.html</code>)</li>
+      <li>Зафиксировать motion-spec с таймингами</li>
+      <li>Пройти QA перед показом в портфолио</li>
+    </ol>
+
+    <h3>Шаблон новой задачи</h3>
+    <pre>Этап пайплайна: [номер + название]
+Цель:
+Что меняем:
+Что не трогаем:
+Референс / согласие клиента: [есть / нужно]
+Критерий «готово»:</pre>
+  </div>
+</body>
+</html>

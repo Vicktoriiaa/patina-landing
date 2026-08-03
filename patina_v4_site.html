@@ -592,42 +592,8 @@ body.hero-animate .hero-brand-letter{
 .hero[data-hero-variant="a"] .hero-brand{display:none;}
 .hero[data-hero-variant="b"] .hero-brand{display:block;}
 
-/* Переключатель вариантов hero (для сравнения) */
-.hero-variant-switch{
-  position:fixed;
-  right:clamp(12px,2vw,24px);
-  bottom:clamp(16px,3vh,28px);
-  z-index:300;
-  display:flex;
-  gap:0;
-  padding:4px;
-  background:rgba(14,12,10,.82);
-  border:1px solid rgba(201,156,106,.28);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  box-shadow:0 10px 36px rgba(0,0,0,.4);
-}
-.hero-variant-switch button{
-  font-family:var(--font-sans);
-  font-size:9px;
-  font-weight:500;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  color:rgba(212,201,184,.55);
-  background:transparent;
-  border:none;
-  padding:10px 14px;
-  min-height:40px;
-  cursor:pointer;
-  transition:color .2s,background .2s;
-}
-.hero-variant-switch button.is-active{
-  color:var(--bg);
-  background:var(--amber);
-}
-.hero-variant-switch button:hover:not(.is-active){
-  color:var(--gold-l);
-}
+/* Переключатель вариантов hero — отключён, оставлен только A */
+.hero-variant-switch{display:none!important;}
 .hero-sr-only{
   position:absolute;width:1px;height:1px;padding:0;margin:-1px;
   overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
@@ -1404,7 +1370,7 @@ body.splash-active{overflow:hidden;}
 @media(hover:none){
   .services .reva-card.is-touched,
   .services .reva-card:active{
-    transform:scale(1.08);
+    transform:scale(1.04);
     z-index:8;
   }
 }
@@ -1467,12 +1433,47 @@ body.splash-active{overflow:hidden;}
     text-align:left;
     flex-wrap:wrap;
   }
-  .services .reva-card{
-    flex:0 0 min(260px,68vw);
-    width:min(260px,68vw);
-    min-width:min(260px,68vw);
-    max-width:min(260px,68vw);
+  /* Mobile services: smaller cards, same carousel motion */
+  .services{
+    padding:clamp(20px,3vw,32px) 0 clamp(36px,6vw,56px);
   }
+  .services .hscroll-wrap{padding:8px 0;}
+  .services .hscroll-track{
+    gap:clamp(16px,4vw,22px);
+    padding:0 var(--page-x);
+  }
+  .services .reva-card{
+    flex:0 0 min(196px,52vw);
+    width:min(196px,52vw);
+    min-width:min(196px,52vw);
+    max-width:min(196px,52vw);
+  }
+  .services .reva-card:hover,
+  .services .reva-card.is-touched{
+    transform:scale(1.04);
+  }
+  .services .reva-card-img{aspect-ratio:4/5;}
+  .services .reva-card-body{padding:12px 12px 14px;}
+  .services .reva-card-title{
+    font-size:10px;
+    letter-spacing:.08em;
+    margin-bottom:6px;
+    line-height:1.35;
+  }
+  .services .reva-card-desc{
+    font-size:11px;
+    line-height:1.5;
+    margin-bottom:8px;
+    display:-webkit-box;
+    -webkit-line-clamp:3;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .services .reva-card-meta{
+    font-size:7px;
+    margin-bottom:8px;
+  }
+  .services .reva-card-link{font-size:10px;}
   .thread-path-main{stroke-width:.6;}
 }
 
@@ -1991,17 +1992,20 @@ body.splash-active{overflow:hidden;}
   position:relative;
   padding:var(--section-y) var(--page-x);
   overflow:hidden;
+  background:var(--bg);
+  isolation:isolate;
+  z-index:20;
 }
 .contact-bg{
   position:absolute;inset:0;z-index:0;
 }
 .contact-bg img{
   width:100%;height:100%;object-fit:cover;
-  filter:brightness(0.68) saturate(0.95);
+  filter:brightness(0.55) saturate(0.9);
 }
 .contact-bg-dim{
   position:absolute;inset:0;
-  background:linear-gradient(135deg, rgba(10,8,6,.72) 0%, rgba(14,10,8,.58) 50%, rgba(10,8,6,.68) 100%);
+  background:linear-gradient(135deg, rgba(10,8,6,.88) 0%, rgba(14,10,8,.82) 50%, rgba(10,8,6,.9) 100%);
 }
 .contact-inner{
   position:relative;z-index:1;
@@ -2016,6 +2020,10 @@ body.splash-active{overflow:hidden;}
   position:relative;
   width:100%;
   min-height:100%;
+  background:var(--bg);
+  transform:none!important;
+  filter:none!important;
+  opacity:1!important;
 }
 .contact-l{
   display:flex;flex-direction:column;justify-content:flex-end;
@@ -2040,7 +2048,7 @@ body.splash-active{overflow:hidden;}
 .cr-val a:hover{color:var(--cream);}
 
 .contact-form{
-  background:rgba(12,10,8,.38);
+  background:rgba(12,10,8,.92);
   backdrop-filter:blur(22px) saturate(1.15);
   -webkit-backdrop-filter:blur(22px) saturate(1.15);
   border:1px solid rgba(201,156,106,.24);
@@ -2231,7 +2239,7 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
 
 /* ======================== RESPONSIVE ======================== */
 @media(min-width:1440px){
-  .hero-content,.about,.portfolio,.pricing,.reviews,.contact{
+  .hero-content,.about,.portfolio,.pricing,.reviews{
     max-width:1440px;margin-left:auto;margin-right:auto;
   }
 }
@@ -2385,11 +2393,6 @@ footer.stack-panel .stack-panel-inner > .fl-legal{grid-column:1/-1;}
     </div>
   </div>
 </section>
-
-<div class="hero-variant-switch" role="group" aria-label="Варианты первого блока">
-  <button type="button" class="is-active" data-hero-set="a" aria-pressed="true">Вариант A</button>
-  <button type="button" data-hero-set="b" aria-pressed="false">Вариант B</button>
-</div>
 
 <!-- =================== ABOUT =================== -->
 <section class="about" id="about">
@@ -3012,35 +3015,14 @@ document.querySelectorAll('.nav-mobile-link').forEach(link=>{
   link.addEventListener('click',closeMobileMenu);
 });
 
-/* ── HERO VARIANTS (A/B compare) ── */
+/* ── HERO: only variant A ── */
 (function(){
   const hero=document.getElementById('hero');
-  const switcher=document.querySelector('.hero-variant-switch');
-  if(!hero||!switcher)return;
-  const setVariant=(v)=>{
-    hero.setAttribute('data-hero-variant',v);
-    const brand=hero.querySelector('.hero-brand');
-    const sr=hero.querySelector('.hero-sr-only');
-    if(brand) brand.setAttribute('aria-hidden', v==='a' ? 'true' : 'false');
-    if(sr){
-      if(v==='b'){ sr.setAttribute('aria-hidden','true'); }
-      else { sr.removeAttribute('aria-hidden'); }
-    }
-    switcher.querySelectorAll('[data-hero-set]').forEach(btn=>{
-      const on=btn.getAttribute('data-hero-set')===v;
-      btn.classList.toggle('is-active',on);
-      btn.setAttribute('aria-pressed',on?'true':'false');
-    });
-    try{localStorage.setItem('patina-hero-variant',v);}catch(e){}
-  };
-  let saved='a';
-  try{saved=localStorage.getItem('patina-hero-variant')||'a';}catch(e){}
-  if(saved==='a'||saved==='b')setVariant(saved);
-  switcher.addEventListener('click',(e)=>{
-    const btn=e.target.closest('[data-hero-set]');
-    if(!btn)return;
-    setVariant(btn.getAttribute('data-hero-set'));
-  });
+  if(!hero)return;
+  hero.setAttribute('data-hero-variant','a');
+  const brand=hero.querySelector('.hero-brand');
+  if(brand) brand.setAttribute('aria-hidden','true');
+  try{localStorage.removeItem('patina-hero-variant');}catch(e){}
 })();
 
 /* ── HERO VIDEO ── */
@@ -3540,19 +3522,21 @@ if(heroVideo){
         onEnterBack:()=>panel.classList.add('is-pinned'),
         onLeave:()=>{
           panel.classList.remove('is-pinned');
-          /* Clear transform so sticky 3D canvas can pin to viewport */
+          /* Clear both sides so next section (esp. contact) is not shifted/transparent */
           gsap.set(nextInner,{clearProps:'transform,opacity,filter'});
+          gsap.set(prevInner,{clearProps:'transform,opacity,filter'});
           if(next.id==='scrollExplode'&&window.diorBag3D?.resize)window.diorBag3D.resize();
         },
         onLeaveBack:()=>{
           panel.classList.remove('is-pinned');
           gsap.set(prevInner,{clearProps:'transform,opacity,filter'});
+          gsap.set(nextInner,{clearProps:'transform,opacity,filter'});
         },
         onUpdate:self=>{
           const t=EASE(gsap.utils.clamp(0,1,self.progress));
-          /* Never put transform on the 3D section — it kills position:sticky */
-          const keepNextClean=next.id==='scrollExplode';
-          const keepPrevClean=panel.id==='scrollExplode';
+          /* Never put transform on 3D or contact — sticky / form layout break */
+          const keepNextClean=next.id==='scrollExplode'||next.id==='contact';
+          const keepPrevClean=panel.id==='scrollExplode'||panel.id==='contact';
 
           if(t>=0.999){
             if(!keepPrevClean){

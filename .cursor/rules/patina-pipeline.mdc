@@ -1,0 +1,22 @@
+---
+description: PATINA project pipeline — start every task from PIPELINE.md
+alwaysApply: true
+---
+
+# PATINA — работа по пайплайну
+
+Перед любой новой задачей по этому проекту:
+
+1. Открыть и следовать [`PIPELINE.md`](../../PIPELINE.md).
+2. Определить этап (moodboard / wireframes / UI kit / screens / prototype / motion / content / dev / QA / publish / handoff).
+3. Не прыгать в код, пока не ясно, какой этап и что является критерием «готово».
+4. Артефакты складывать в `design/NN-.../` по структуре из пайплайна.
+5. Для правок лендинга основной файл — `patina_v4_site.html`.
+6. Коммит и push на GitHub Pages — только по явной просьбе пользователя.
+7. Отвечать пользователю на русском.
+
+Ключевые уже принятые решения (не откатывать без спроса):
+- 3D сумка: idle spin; вниз — разлёт за края; вверх — сборка; без scroll-driven spin.
+- Three/GSAP подключены локально (`three.min.js`, `gsap.min.js`, `ScrollTrigger.min.js`).
+- Кастомный курсор — золотая стрелка.
+- В блоке «О мастерской» нет статистических цифр (1200 / 45 / 100%).
